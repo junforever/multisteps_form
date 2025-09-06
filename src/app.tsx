@@ -12,11 +12,12 @@ import type { Status } from "./types";
 export default function App() {
   const [status, setStatus] = useState<Status>({
     type: "formity",
+    moving: false,
     submitting: false,
   });
 
   const onReturn = useCallback<OnReturn<Values>>(async (output) => {
-    setStatus({ type: "formity", submitting: true });
+    setStatus({ type: "formity", moving: false, submitting: true });
 
     // Show output in the console
     console.log(output);
@@ -29,14 +30,18 @@ export default function App() {
 
   if (status.type === "end") {
     return (
-      <End onStart={() => setStatus({ type: "formity", submitting: false })} />
+      <End
+        onStart={() =>
+          setStatus({ type: "formity", moving: false, submitting: false })
+        }
+      />
     );
   }
 
   return (
     <Formity<Values, object, Params>
       schema={schema}
-      params={{ status }}
+      params={{ status, onChangeStatus: (status) => setStatus(status) }}
       onReturn={onReturn}
     />
   );

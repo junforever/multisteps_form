@@ -1,0 +1,81 @@
+import {
+  Combobox,
+  ComboboxButton,
+  ComboboxInput,
+  ComboboxOption,
+  ComboboxOptions,
+  Field,
+  Label,
+} from "@headlessui/react";
+import { CheckIcon, ChevronDownIcon } from "@heroicons/react/20/solid";
+import clsx from "clsx";
+import { useState } from "react";
+
+interface ComboBoxProps<Id extends string, Label extends string> {
+  id: Id;
+  label: Label;
+}
+
+export default function ComboBox<Id extends string, Label extends string>({
+  items,
+}: {
+  items: ComboBoxProps<Id, Label>[];
+}) {
+  const [query, setQuery] = useState("");
+  const [selected, setSelected] = useState(items[0]);
+
+  const filteredValues =
+    query === ""
+      ? items
+      : items.filter((item) => {
+          return (
+            item.label.toLowerCase().includes(query.toLowerCase()) &&
+            item.id !== ""
+          );
+        });
+
+  return (
+    <Field>
+      <Label>Assignee:</Label>
+      <Combobox
+        value={selected}
+        onChange={(value) => setSelected(value!)}
+        onClose={() => setQuery("")}
+      >
+        <div className="relative">
+          <ComboboxInput
+            className={clsx(
+              "w-full rounded-lg border-none bg-white/5 py-1.5 pr-8 pl-3 text-sm/6 text-white",
+              "focus:not-data-focus:outline-none data-focus:outline-2 data-focus:-outline-offset-2 data-focus:outline-white/25",
+            )}
+            displayValue={(item: ComboBoxProps<Id, Label>) => item?.label}
+            onChange={(event) => setQuery(event.target.value)}
+          />
+          <ComboboxButton className="group absolute inset-y-0 right-0 px-2.5">
+            <ChevronDownIcon className="size-4 fill-white/60 group-data-hover:fill-white" />
+          </ComboboxButton>
+        </div>
+
+        <ComboboxOptions
+          anchor="bottom"
+          transition
+          className={clsx(
+            "w-(--input-width) rounded-xl border border-white/5 bg-black/95 p-1 [--anchor-gap:--spacing(1)] empty:invisible",
+            "transition duration-100 ease-in data-leave:data-closed:opacity-0",
+          )}
+        >
+          {filteredValues.map((item) => (
+            <ComboboxOption
+              key={item.id}
+              value={item}
+              className="group flex cursor-default items-center gap-2 rounded-lg px-3 py-1.5 select-none data-focus:bg-white/10"
+            >
+              <CheckIcon className="invisible size-4 fill-white group-data-selected:visible" />
+              <div className="text-sm/6 text-white">{item.label}</div>
+            </ComboboxOption>
+          ))}
+        </ComboboxOptions>
+      </Combobox>
+    </Field>
+  );
+}
