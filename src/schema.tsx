@@ -94,7 +94,7 @@ export const schema: Schema<Values, object, Params> = [
                       message: "Apellido debe tener al menos 2 caracteres",
                     }),
                   email: z.string().email({ message: "Email es requerido" }),
-                  country: z.string(),
+                  country: z.string().min(1, { message: "País es requerido" }),
                 }),
               )}
             >
@@ -124,7 +124,9 @@ export const schema: Schema<Values, object, Params> = [
                   </FormStepRow>
                   <FormStepRow>
                     <ComboBox
-                      items={countries_es
+                      name="country"
+                      label="País"
+                      options={countries_es
                         .map(({ iso2Code, name }) => ({
                           id: iso2Code,
                           label: name,
@@ -133,7 +135,7 @@ export const schema: Schema<Values, object, Params> = [
                     />
                   </FormStepRow>
                 </FormStepInputs>
-                <NextButton>Siguiente</NextButton>
+                <NextButton className="mt-2">Siguiente</NextButton>
               </FormStepContent>
             </FormStep>
           </MultiStep>
