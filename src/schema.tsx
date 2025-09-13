@@ -55,7 +55,7 @@ export const schema: Schema<Values, object, Params> = [
         country: ['', []],
       }),
       render: ({ values, params, onNext, onBack }) => (
-        <FormStepContainer progress={{ numberOfSteps: 2, currentStep: 1 }}>
+        <FormStepContainer variant="slack" progress={{ numberOfSteps: 2, currentStep: 1 }}>
           <MultiStep
             id="yourself"
             onNext={onNext}
@@ -144,7 +144,7 @@ export const schema: Schema<Values, object, Params> = [
         consent: [false, []],
       }),
       render: ({ values, params, onNext, onBack }) => (
-        <FormStepContainer progress={{ numberOfSteps: 2, currentStep: 2 }}>
+        <FormStepContainer variant="slack" progress={{ numberOfSteps: 2, currentStep: 2 }}>
           <MultiStep
             id="leadKnowledge"
             onNext={onNext}
