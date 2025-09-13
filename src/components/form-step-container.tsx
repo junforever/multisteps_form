@@ -15,7 +15,7 @@ export function FormStepContainer({
   progress,
 }: FormStepContainerProps) {
   return (
-    <div className="relative h-full">
+    <div className="relative h-full bg-white">
       <div className="absolute inset-x-0 top-0 z-10 h-1 bg-blue-500/50">
         <motion.div
           initial={false}

@@ -6,11 +6,13 @@ import {
   ComboboxOptions,
   Field,
   Label,
-} from "@headlessui/react";
-import { CheckIcon, ChevronDownIcon } from "@heroicons/react/20/solid";
-import clsx from "clsx";
-import { useState } from "react";
-import { useController, useFormContext } from "react-hook-form";
+} from '@headlessui/react';
+import { CheckIcon, ChevronDownIcon } from '@heroicons/react/20/solid';
+import { useState } from 'react';
+import { useController, useFormContext } from 'react-hook-form';
+import { tv } from 'tailwind-variants';
+
+type variant = 'default' | 'slack';
 
 interface ComboBoxOptions<Id extends string, Label extends string> {
   id: Id;
@@ -20,12 +22,94 @@ interface ComboBoxOptions<Id extends string, Label extends string> {
 interface ComboBoxProps<Id extends string, Label extends string> {
   name: string;
   label: string;
+  placeholder?: string;
+  required?: boolean;
+  variant: variant;
   options: ComboBoxOptions<Id, Label>[];
 }
+
+const labelStyle = tv({
+  base: 'block text-base',
+  variants: {
+    variant: {
+      default: 'font-medium text-white',
+      slack: 'text-slack-dark-purple font-extrabold',
+    },
+  },
+});
+
+const input = tv({
+  base: 'w-full rounded-xl border py-3 pr-8 pl-4 text-base focus:not-data-focus:outline-none data-focus:outline-2 data-focus:-outline-offset-2',
+  variants: {
+    variant: {
+      default:
+        'border-neutral-500 bg-white/5 text-white placeholder:text-neutral-500 data-focus:outline-white/5',
+      slack:
+        'focus-visible:outline-slack-purple border border-neutral-500 bg-white/5 text-zinc-900 placeholder:text-neutral-500',
+    },
+    error: {
+      true: 'border-red-400 focus-visible:border-red-400',
+      false: 'focus-visible:border-white',
+    },
+  },
+});
+
+const inputChevronIcon = tv({
+  base: 'size-4',
+  variants: {
+    variant: {
+      default: 'fill-white/60 group-data-hover:fill-white',
+      slack: 'fill-slack-dark-purple group-data-hover:fill-slack-dark-purple',
+    },
+  },
+});
+
+const comboxOptions = tv({
+  base: 'h-60 w-(--input-width) rounded-xl border p-1 transition duration-100 ease-in [--anchor-gap:--spacing(1)] empty:invisible data-leave:data-closed:opacity-0',
+  variants: {
+    variant: {
+      default: 'border-white/5 bg-black/95',
+      slack: 'border-neutral-500 bg-white/95',
+    },
+  },
+});
+
+const comboxOption = tv({
+  base: 'group flex cursor-default items-center gap-2 rounded-lg px-3 py-1.5 select-none',
+  variants: {
+    variant: {
+      default: 'data-focus:bg-white/10',
+      slack: 'data-focus:bg-slack-purple/40',
+    },
+  },
+});
+
+const comboxOptionLabel = tv({
+  base: 'text-sm/6',
+  variants: {
+    variant: {
+      default: 'text-white',
+      slack: 'text-zinc-900',
+    },
+  },
+});
+
+const comboxOptionCheck = tv({
+  base: 'invisible size-4 group-data-selected:visible',
+  variants: {
+    variant: {
+      default: 'fill-white',
+      slack: 'fill-slack-dark-purple',
+    },
+  },
+});
 
 export default function ComboBox<Id extends string, Label extends string>({
   name,
   label,
+  placeholder,
+  required,
+  variant,
   options,
 }: ComboBoxProps<Id, Label>) {
   const { control } = useFormContext();
@@ -34,69 +118,53 @@ export default function ComboBox<Id extends string, Label extends string>({
     fieldState: { error },
   } = useController({ name, control });
 
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState('');
 
-  const selected =
-    options.find((option) => option.id === field.value) ?? options[0];
+  const selected = options.find(option => option.id === field.value) ?? options[0];
 
   const filteredValues =
-    query === ""
+    query === ''
       ? options
-      : options.filter((item) => {
-          return (
-            item.label.toLowerCase().includes(query.toLowerCase()) &&
-            item.id !== ""
-          );
+      : options.filter(item => {
+          return item.label.toLowerCase().includes(query.toLowerCase()) && item.id !== '';
         });
 
   return (
-    <Field>
-      <Label>{label}</Label>
+    <Field className="w-full">
+      <Label className={labelStyle({ variant: variant })}>
+        {label} {required && <span className="text-red-400">*</span>}
+      </Label>
       <Combobox
         value={selected}
-        onChange={(value) => field.onChange(value?.id)}
-        onClose={() => setQuery("")}
+        onChange={value => field.onChange(value?.id)}
+        onClose={() => setQuery('')}
       >
         <div className="relative mt-2">
           <ComboboxInput
-            className={clsx(
-              !error && "focus-visible:border-white",
-              "w-full rounded-xl border border-neutral-800 bg-white/5 py-3 pr-8 pl-4 text-sm/6 text-white",
-              "focus:not-data-focus:outline-none data-focus:outline-2 data-focus:-outline-offset-2 data-focus:outline-white/5",
-              error &&
-                "border border-red-400 ring-red-400 focus-visible:border-red-400",
-            )}
+            className={input({ error: !!error, variant })}
             displayValue={(item: ComboBoxOptions<Id, Label>) => item?.label}
-            onChange={(event) => setQuery(event.target.value)}
+            onChange={event => setQuery(event.target.value)}
+            placeholder={placeholder}
           />
           <ComboboxButton className="group absolute inset-y-0 right-0 px-2.5">
-            <ChevronDownIcon className="size-4 fill-white/60 group-data-hover:fill-white" />
+            <ChevronDownIcon className={inputChevronIcon({ variant: variant })} />
           </ComboboxButton>
         </div>
 
-        <ComboboxOptions
-          anchor="bottom"
-          transition
-          className={clsx(
-            "h-60 w-(--input-width) rounded-xl border border-white/5 bg-black/95 p-1 [--anchor-gap:--spacing(1)] empty:invisible",
-            "transition duration-100 ease-in data-leave:data-closed:opacity-0",
-          )}
-        >
-          {filteredValues.map((item) => (
+        <ComboboxOptions anchor="bottom" transition className={comboxOptions({ variant: variant })}>
+          {filteredValues.map(item => (
             <ComboboxOption
               key={item.id}
               value={item}
-              className="group flex cursor-default items-center gap-2 rounded-lg px-3 py-1.5 select-none data-focus:bg-white/10"
+              className={comboxOption({ variant: variant })}
             >
-              <CheckIcon className="invisible size-4 fill-white group-data-selected:visible" />
-              <div className="text-sm/6 text-white">{item.label}</div>
+              <CheckIcon className={comboxOptionCheck({ variant: variant })} />
+              <div className={comboxOptionLabel({ variant: variant })}>{item.label}</div>
             </ComboboxOption>
           ))}
         </ComboboxOptions>
       </Combobox>
-      {error && (
-        <p className="mt-2 text-sm font-normal text-red-400">{error.message}</p>
-      )}
+      {error && <p className="mt-2 text-sm font-normal text-red-400">{error.message}</p>}
     </Field>
   );
 }

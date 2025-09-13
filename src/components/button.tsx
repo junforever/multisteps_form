@@ -8,12 +8,13 @@ const button = tv({
     variant: {
       primary: "border-transparent bg-blue-500",
       secondary: "border border-neutral-800 bg-neutral-900",
+      slack: "bg-slack-purple border-transparent",
     },
   },
 });
 
 interface ButtonProps extends ComponentPropsWithoutRef<"button"> {
-  variant: "primary" | "secondary";
+  variant: "primary" | "secondary" | "slack";
 }
 
 export function Button({ variant, className, ...props }: ButtonProps) {

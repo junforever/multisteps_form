@@ -12,7 +12,7 @@ export function NextButton({
   return (
     <Button
       type="submit"
-      variant="primary"
+      variant="slack"
       disabled={status.submitting}
       {...props}
     >

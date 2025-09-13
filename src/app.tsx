@@ -29,13 +29,7 @@ export default function App() {
   }, []);
 
   if (status.type === "end") {
-    return (
-      <End
-        onStart={() =>
-          setStatus({ type: "formity", moving: false, submitting: false })
-        }
-      />
-    );
+    return <End />;
   }
 
   return (

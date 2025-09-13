@@ -1,10 +1,10 @@
 // schema.tsx
-import type { Schema, Form, Return, Cond } from "@formity/react";
+import type { Schema, Form, Return } from '@formity/react';
 
-import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
+import { zodResolver } from '@hookform/resolvers/zod';
+import { z } from 'zod';
 
-import { FormStepContainer } from "./components/form-step-container";
+import { FormStepContainer } from './components/form-step-container';
 
 import {
   FormStep,
@@ -12,45 +12,31 @@ import {
   FormStepHeading,
   FormStepInputs,
   FormStepRow,
-} from "./components/form-step";
+} from './components/form-step';
 
-import ComboBox from "./components/input/combo-box";
-import { Select } from "./components/input/select";
-import { TextInput } from "./components/input/text-input";
-import countries_es from "./assets/countries_es.json";
-import { NextButton } from "./components/buttons/next-button";
-import { BackButton } from "./components/buttons/back-button";
+import ComboBox from './components/input/combo-box';
+import { Select } from './components/input/select';
+import { TextInput } from './components/input/text-input';
+import countries_es from './assets/countries_es.json';
+import { NextButton } from './components/buttons/next-button';
+import { BackButton } from './components/buttons/back-button';
+import { Checkbox } from './components/input/checkbox';
 
-import type { FormityStatus } from "./types";
+import type { FormityStatus } from './types';
 
-import { MultiStep } from "./multi-step";
+import { MultiStep } from './multi-step';
 
 export type Values = [
   Form<{ name: string; surname: string; email: string; country: string }>,
-  Form<{ softwareDeveloper: string }>,
-  Cond<{
-    then: [
-      Form<{ expertise: string }>,
-      Return<{
-        name: string;
-        surname: string;
-        email: string;
-        country: string;
-        softwareDeveloper: true;
-        expertise: string;
-      }>,
-    ];
-    else: [
-      Form<{ interested: string }>,
-      Return<{
-        name: string;
-        surname: string;
-        email: string;
-        country: string;
-        softwareDeveloper: false;
-        interested: string;
-      }>,
-    ];
+  Form<{ leadKnowledge: string; leadGoal: string; consent: boolean }>,
+  Return<{
+    name: string;
+    surname: string;
+    email: string;
+    country: string;
+    leadKnowledge: string;
+    leadGoal: string;
+    consent: boolean;
   }>,
 ];
 
@@ -63,13 +49,13 @@ export const schema: Schema<Values, object, Params> = [
   {
     form: {
       values: () => ({
-        name: ["", []],
-        surname: ["", []],
-        email: ["", []],
-        country: ["", []],
+        name: ['', []],
+        surname: ['', []],
+        email: ['', []],
+        country: ['', []],
       }),
       render: ({ values, params, onNext, onBack }) => (
-        <FormStepContainer progress={{ numberOfSteps: 3, currentStep: 1 }}>
+        <FormStepContainer progress={{ numberOfSteps: 2, currentStep: 1 }}>
           <MultiStep
             id="yourself"
             onNext={onNext}
@@ -81,24 +67,22 @@ export const schema: Schema<Values, object, Params> = [
               defaultValues={values}
               resolver={zodResolver(
                 z.object({
-                  name: z
-                    .string()
-                    .min(2, { message: "Nombre es requerido" })
-                    .max(20, {
-                      message: "Nombre debe tener al menos 2 caracteres",
-                    }),
-                  surname: z
-                    .string()
-                    .min(2, { message: "Apellido es requerido" })
-                    .max(20, {
-                      message: "Apellido debe tener al menos 2 caracteres",
-                    }),
-                  email: z.string().email({ message: "Email es requerido" }),
-                  country: z.string().min(1, { message: "País es requerido" }),
-                }),
+                  name: z.string().min(2, { message: 'Nombre es requerido' }).max(20, {
+                    message: 'Nombre debe tener al menos 2 caracteres',
+                  }),
+                  surname: z.string().min(2, { message: 'Apellido es requerido' }).max(20, {
+                    message: 'Apellido debe tener al menos 2 caracteres',
+                  }),
+                  email: z.string().email({ message: 'Email es requerido' }),
+                  country: z.string().min(1, { message: 'País es requerido' }),
+                })
               )}
             >
               <FormStepContent>
+                <p className="mb-6 text-center text-base font-semibold text-white italic">
+                  "Estás a un paso de dejar de ser un espectador y convertirte en un creador. El
+                  viaje comienza aquí."
+                </p>
                 <FormStepHeading>Ingresa tus datos</FormStepHeading>
                 <FormStepInputs>
                   <FormStepRow>
@@ -106,6 +90,8 @@ export const schema: Schema<Values, object, Params> = [
                       name="name"
                       label="Nombre"
                       placeholder="Ingresa tu nombre"
+                      required
+                      variant="slack"
                     />
                   </FormStepRow>
                   <FormStepRow>
@@ -113,6 +99,8 @@ export const schema: Schema<Values, object, Params> = [
                       name="surname"
                       label="Apellido"
                       placeholder="Ingresa tu apellido"
+                      required
+                      variant="slack"
                     />
                   </FormStepRow>
                   <FormStepRow>
@@ -120,12 +108,17 @@ export const schema: Schema<Values, object, Params> = [
                       name="email"
                       label="Email"
                       placeholder="Ingresa tu email"
+                      required
+                      variant="slack"
                     />
                   </FormStepRow>
                   <FormStepRow>
                     <ComboBox
                       name="country"
                       label="País"
+                      placeholder="Selecciona tu país"
+                      variant="slack"
+                      required
                       options={countries_es
                         .map(({ iso2Code, name }) => ({
                           id: iso2Code,
@@ -146,12 +139,14 @@ export const schema: Schema<Values, object, Params> = [
   {
     form: {
       values: () => ({
-        softwareDeveloper: ["yes", []],
+        leadKnowledge: ['', []],
+        leadGoal: ['', []],
+        consent: [false, []],
       }),
       render: ({ values, params, onNext, onBack }) => (
-        <FormStepContainer progress={{ numberOfSteps: 3, currentStep: 2 }}>
+        <FormStepContainer progress={{ numberOfSteps: 2, currentStep: 2 }}>
           <MultiStep
-            id="softwareDeveloper"
+            id="leadKnowledge"
             onNext={onNext}
             onBack={onBack}
             status={params.status}
@@ -161,25 +156,80 @@ export const schema: Schema<Values, object, Params> = [
               defaultValues={values}
               resolver={zodResolver(
                 z.object({
-                  softwareDeveloper: z.string(),
-                }),
+                  leadKnowledge: z.string(),
+                  leadGoal: z.string(),
+                  consent: z.boolean(),
+                })
               )}
             >
               <FormStepContent>
-                <FormStepHeading>Are you a software developer?</FormStepHeading>
+                <p className="mb-6 text-center text-base font-semibold text-white italic">
+                  "¡Estás a solo un clic de la meta! Estas preguntas nos ayudan a dibujar el plano
+                  perfecto para lo que vamos a construir juntos."
+                </p>
+                <FormStepHeading>Experiencia Previa</FormStepHeading>
                 <FormStepInputs>
-                  <Select
-                    name="softwareDeveloper"
-                    label="Software developer"
-                    options={[
-                      { value: "yes", label: "Yes" },
-                      { value: "no", label: "No" },
-                    ]}
-                  />
+                  <FormStepRow>
+                    <Select
+                      name="leadKnowledge"
+                      label="¿Cuál es tu nivel de experiencia con herramientas de automatización o low-code?"
+                      placeholder="Selecciona tu nivel de experiencia"
+                      options={[
+                        {
+                          value: 'beginner',
+                          label: 'Quiero aprender, ¡soy totalmente nuevo en esto!',
+                        },
+                        {
+                          value: 'intermediate',
+                          label: 'He utilizado poco herramientas como n8n, Make, etc.',
+                        },
+                        {
+                          value: 'advance',
+                          label: 'Ya domino las bases y construyo cosas en n8n.',
+                        },
+                      ]}
+                    />
+                  </FormStepRow>
+                  <FormStepRow>
+                    <Select
+                      name="leadGoal"
+                      label="¿Qué es lo que más te motiva a aprender sobre n8n y automatización con IA?"
+                      placeholder="Selecciona tu motivación principal"
+                      options={[
+                        {
+                          value: 'businnesAutomation',
+                          label: 'Optimizar y automatizar tareas en mi trabajo o negocio.',
+                        },
+                        {
+                          value: 'productDevelopment',
+                          label: 'Crear un nuevo producto, servicio o idea de negocio.',
+                        },
+                        {
+                          value: 'professionalSkill',
+                          label:
+                            'Aprender una habilidad nueva y valiosa para mi carrera profesional.',
+                        },
+                        {
+                          value: 'personalInterest',
+                          label: 'Simplemente por curiosidad y para crear proyectos personales.',
+                        },
+                        {
+                          value: 'other',
+                          label: 'Otro motivo.',
+                        },
+                      ]}
+                    />
+                  </FormStepRow>
+                  <FormStepRow>
+                    <Checkbox
+                      name="consent"
+                      label="Acepto recibir correos sobre las 4 clases gratuitas de n8n y futuros emails de marketing."
+                    />
+                  </FormStepRow>
                 </FormStepInputs>
                 <FormStepRow>
-                  <BackButton>Back</BackButton>
-                  <NextButton>Next</NextButton>
+                  <BackButton>Anterior</BackButton>
+                  <NextButton>Enviar</NextButton>
                 </FormStepRow>
               </FormStepContent>
             </FormStep>
@@ -189,135 +239,14 @@ export const schema: Schema<Values, object, Params> = [
     },
   },
   {
-    cond: {
-      if: ({ softwareDeveloper }) => softwareDeveloper === "yes",
-      then: [
-        {
-          form: {
-            values: () => ({
-              expertise: ["frontend", []],
-            }),
-            render: ({ values, params, onNext, onBack }) => (
-              <FormStepContainer
-                progress={{ numberOfSteps: 3, currentStep: 3 }}
-              >
-                <MultiStep
-                  id="expertise"
-                  onNext={onNext}
-                  onBack={onBack}
-                  status={params.status}
-                  onChangeStatus={params.onChangeStatus}
-                >
-                  <FormStep
-                    defaultValues={values}
-                    resolver={zodResolver(
-                      z.object({
-                        expertise: z.string(),
-                      }),
-                    )}
-                  >
-                    <FormStepContent>
-                      <FormStepHeading>
-                        What is your area of expertise?
-                      </FormStepHeading>
-                      <FormStepInputs>
-                        <Select
-                          name="expertise"
-                          label="Expertise"
-                          options={[
-                            {
-                              value: "frontend",
-                              label: "Frontend development",
-                            },
-                            { value: "backend", label: "Backend development" },
-                            { value: "mobile", label: "Mobile development" },
-                          ]}
-                        />
-                      </FormStepInputs>
-                      <FormStepRow>
-                        <BackButton>Back</BackButton>
-                        <NextButton>Submit</NextButton>
-                      </FormStepRow>
-                    </FormStepContent>
-                  </FormStep>
-                </MultiStep>
-              </FormStepContainer>
-            ),
-          },
-        },
-        {
-          return: ({ name, surname, email, country, expertise }) => ({
-            name,
-            surname,
-            email,
-            country,
-            softwareDeveloper: true,
-            expertise,
-          }),
-        },
-      ],
-      else: [
-        {
-          form: {
-            values: () => ({
-              interested: ["yes", []],
-            }),
-            render: ({ values, params, onNext, onBack }) => (
-              <FormStepContainer
-                progress={{ numberOfSteps: 3, currentStep: 3 }}
-              >
-                <MultiStep
-                  id="interested"
-                  onNext={onNext}
-                  onBack={onBack}
-                  status={params.status}
-                  onChangeStatus={params.onChangeStatus}
-                >
-                  <FormStep
-                    defaultValues={values}
-                    resolver={zodResolver(
-                      z.object({
-                        interested: z.string(),
-                      }),
-                    )}
-                  >
-                    <FormStepContent>
-                      <FormStepHeading>
-                        Are you interested in learning how to code?
-                      </FormStepHeading>
-                      <FormStepInputs>
-                        <Select
-                          name="interested"
-                          label="Interested"
-                          options={[
-                            { value: "yes", label: "Yes, I am interested." },
-                            { value: "no", label: "No, it is not for me." },
-                            { value: "maybe", label: "Maybe, I am not sure." },
-                          ]}
-                        />
-                      </FormStepInputs>
-                      <FormStepRow>
-                        <BackButton>Back</BackButton>
-                        <NextButton>Submit</NextButton>
-                      </FormStepRow>
-                    </FormStepContent>
-                  </FormStep>
-                </MultiStep>
-              </FormStepContainer>
-            ),
-          },
-        },
-        {
-          return: ({ name, surname, email, country, interested }) => ({
-            name,
-            surname,
-            email,
-            country,
-            softwareDeveloper: false,
-            interested,
-          }),
-        },
-      ],
-    },
+    return: ({ name, surname, email, country, leadKnowledge, leadGoal, consent }) => ({
+      name,
+      surname,
+      email,
+      country,
+      leadKnowledge,
+      leadGoal,
+      consent,
+    }),
   },
 ];

@@ -12,13 +12,14 @@ import {
 interface SelectProps {
   name: string;
   label: string;
+  placeholder?: string;
   options: {
     label: string;
     value: string;
   }[];
 }
 
-export function Select({ name, label, options }: SelectProps) {
+export function Select({ name, label, options, placeholder }: SelectProps) {
   const { control, formState } = useFormContext();
   const error = formState.errors[name] as { message: string } | undefined;
   return (
@@ -32,6 +33,7 @@ export function Select({ name, label, options }: SelectProps) {
           options={options}
           onChange={field.onChange}
           error={error}
+          placeholder={placeholder}
         />
       )}
     />
@@ -51,6 +53,7 @@ const input = tv({
 interface InputProps {
   label: string;
   value: string;
+  placeholder?: string;
   options: {
     label: string;
     value: string;
@@ -59,8 +62,15 @@ interface InputProps {
   error: { message: string } | undefined;
 }
 
-function Input({ label, value, options, onChange, error }: InputProps) {
-  const option = options.find((option) => option.value === value)!;
+function Input({
+  label,
+  value,
+  options,
+  onChange,
+  error,
+  placeholder,
+}: InputProps) {
+  const option = options.find((option) => option.value === value);
   return (
     <div>
       <Listbox value={value} onChange={onChange}>
@@ -69,7 +79,7 @@ function Input({ label, value, options, onChange, error }: InputProps) {
         </Label>
         <div className="relative mt-2">
           <ListboxButton className={input({ error: Boolean(error) })}>
-            <span>{option.label}</span>
+            <span>{option?.label ?? placeholder}</span>
             <ChevronDownIcon
               aria-hidden="true"
               className="size-5 text-neutral-500"
@@ -85,7 +95,10 @@ function Input({ label, value, options, onChange, error }: InputProps) {
                 value={option.value}
                 className="group flex cursor-default items-center justify-between rounded-lg py-2 pr-9 pl-3 text-neutral-400 select-none data-focus:bg-neutral-800 data-focus:text-white data-focus:outline-none"
               >
-                <span className="block truncate font-normal">
+                <span
+                  className="block truncate font-normal"
+                  title={option.label}
+                >
                   {option.label}
                 </span>
               </ListboxOption>
