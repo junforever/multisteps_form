@@ -160,7 +160,9 @@ export const schema: Schema<Values, object, Params> = [
                 z.object({
                   leadKnowledge: z.string(),
                   leadGoal: z.string(),
-                  consent: z.boolean(),
+                  consent: z.boolean().refine(val => val === true, {
+                    message: 'Debes aceptar los términos para continuar.',
+                  }),
                 })
               )}
             >
