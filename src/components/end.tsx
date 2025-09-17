@@ -1,61 +1,107 @@
+import { useState } from 'react';
 import YouTube from '@/components/icons/Youtube';
 import Instagram from '@/components/icons/Instagram';
 import Tiktok from '@/components/icons/Tiktok';
 import Facebook from '@/components/icons/Facebook';
 import Pinterest from '@/components/icons/Pinterest';
+import BlurText from '@/components/react-bits/BlurText';
+import ElectricBorder from '@/components/react-bits/ElectricBorder';
+import SplitText from '@/components/react-bits/SplitText';
 
 const iconsClasses = 'transition-all hover:scale-125 duration-500';
+const pClasses =
+  'text-slack-purple mb-6 text-center text-base font-semibold transition-opacity duration-700 ease-in';
 
 export function End() {
+  const [viewWelcome, setViewWelcome] = useState(false);
+  const handleAnimationComplete = () => {
+    setViewWelcome(true);
+  };
+
   return (
     <div className="flex h-screen w-full items-center justify-center bg-white px-4 py-8 font-sans">
       <div className="flex w-full max-w-md flex-col items-center gap-y-4">
-        <h2 className="text-slack-purple mb-6 text-center text-xl font-bold">
+        <BlurText
+          text="¡Felicidades por dar el paso más importante! No solo te has registrado a un taller, acabas de invertir en tu habilidad más poderosa: la de CREAR!!.!"
+          delay={100}
+          animateBy="words"
+          direction="top"
+          className="text-slack-dark-purple mb-8 justify-center text-2xl font-bold"
+          onAnimationComplete={handleAnimationComplete}
+        />
+        {/* <h2 className="text-slack-purple mb-6 text-center text-xl font-bold">
           ¡Felicidades por dar el paso más importante! No solo te has registrado a un taller, acabas
           de invertir en tu habilidad más poderosa: la de CREAR!!.
-        </h2>
-        <p className="text-slack-purple mb-6 text-center text-base font-semibold italic">
+        </h2> */}
+        <p className={`italic ${pClasses} ${viewWelcome ? 'opacity-100' : 'opacity-0'}`}>
           Bienvenido al camino donde{' '}
           <b>la LÓGICA fluye, la INTUICIÓN se agudiza y los RESULTADOS vibran</b>. Sígueme en mis
-          redes y envíame un mensaje directo contándome qué es lo que más te emociona crear.
+          redes y envíame un mensaje directo contándome qué es lo que más te emocionaría crear.
           ¡Prometo leerlos todos!
         </p>
-        <div className="flex gap-8">
-          <a
-            href="https://www.youtube.com/@jun4automation"
-            target="_blank"
-            className={iconsClasses}
-          >
-            <YouTube size={3} />
-          </a>
-          <a href="https://www.tiktok.com/@jun4automation" target="_blank" className={iconsClasses}>
-            <Tiktok size={3} />
-          </a>
-          <a
-            href="https://www.instagram.com/jun4automation/"
-            target="_blank"
-            className={iconsClasses}
-          >
-            <Instagram size={3} />
-          </a>
-          <a
-            href="https://www.facebook.com/jun4automation/"
-            target="_blank"
-            className={iconsClasses}
-          >
-            <Facebook size={3} />
-          </a>
-          <a
-            href="https://www.pinterest.com/jun4automation/"
-            target="_blank"
-            className={iconsClasses}
-          >
-            <Pinterest size={3} />
-          </a>
-        </div>
-        <p className="text-slack-purple mt-6 text-center text-base font-semibold">
-          ¡Atent@ a tu correo ... Nos vemos en vivo! Ya puedes cerrar esta venta.
+        <ElectricBorder
+          color="#611f69"
+          speed={1}
+          chaos={0.5}
+          thickness={2.5}
+          style={{ borderRadius: 16 }}
+        >
+          <div className="flex gap-8 p-4">
+            <a
+              href="https://www.youtube.com/@jun4automation"
+              target="_blank"
+              className={iconsClasses}
+            >
+              <YouTube size={3} />
+            </a>
+            <a
+              href="https://www.tiktok.com/@jun4automation"
+              target="_blank"
+              className={iconsClasses}
+            >
+              <Tiktok size={3} />
+            </a>
+            <a
+              href="https://www.instagram.com/jun4automation/"
+              target="_blank"
+              className={iconsClasses}
+            >
+              <Instagram size={3} />
+            </a>
+            <a
+              href="https://www.facebook.com/jun4automation/"
+              target="_blank"
+              className={iconsClasses}
+            >
+              <Facebook size={3} />
+            </a>
+            <a
+              href="https://www.pinterest.com/jun4automation/"
+              target="_blank"
+              className={iconsClasses}
+            >
+              <Pinterest size={3} />
+            </a>
+          </div>
+        </ElectricBorder>
+        <p className={`mt-6 ${pClasses} ${viewWelcome ? 'opacity-100' : 'opacity-0'}`}>
+          ¡Atent@ a tu correo ... Nos vemos en vivo!
         </p>
+        {viewWelcome && (
+          <SplitText
+            text="Ya puedes cerrar esta ventana."
+            className="text-slack-purple text-base font-semibold"
+            delay={100}
+            duration={0.4}
+            ease="power3.out"
+            splitType="chars"
+            from={{ opacity: 0, y: 40 }}
+            to={{ opacity: 1, y: 0 }}
+            threshold={0.1}
+            rootMargin="-100px"
+            textAlign="center"
+          />
+        )}
       </div>
     </div>
   );

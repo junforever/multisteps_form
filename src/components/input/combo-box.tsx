@@ -79,7 +79,8 @@ const comboxOption = tv({
   variants: {
     variant: {
       default: 'data-focus:bg-white/10',
-      slack: 'data-focus:bg-slack-purple/40 text-zinc-900 data-active:text-white',
+      slack:
+        'data-focus:bg-slack-purple/40 text-zinc-900 data-active:text-white data-focus:font-semibold',
     },
   },
 });

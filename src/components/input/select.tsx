@@ -87,7 +87,8 @@ const listOption = tv({
   variants: {
     variant: {
       default: 'text-neutral-400 data-focus:bg-neutral-800 data-focus:text-white',
-      slack: 'data-focus:bg-slack-purple/40 text-zinc-900 data-focus:text-white',
+      slack:
+        'data-focus:bg-slack-purple/40 text-zinc-900 data-focus:font-semibold data-focus:text-white',
     },
   },
 });

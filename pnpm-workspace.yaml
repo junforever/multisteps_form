@@ -1,3 +1,8 @@
 minimumReleaseAge: 14400
+
 minimumReleaseAgeExclude:
   - react
+
+onlyBuiltDependencies:
+  - '@tailwindcss/oxide'
+  - esbuild

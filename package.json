@@ -11,11 +11,13 @@
   },
   "dependencies": {
     "@formity/react": "^1.0.0",
+    "@gsap/react": "^2.1.2",
     "@headlessui/react": "^2.2.3",
     "@heroicons/react": "^2.2.0",
     "@hookform/resolvers": "^5.0.1",
     "@tailwindcss/vite": "^4.1.7",
     "clsx": "^2.1.1",
+    "gsap": "^3.13.0",
     "motion": "^12.23.12",
     "prism-react-renderer": "^2.4.1",
     "react": "^19.1.0",
