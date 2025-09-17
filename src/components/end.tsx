@@ -1,50 +1,61 @@
-import { Button } from "./button";
-import YouTube from "./icons/Youtube";
-import Instagram from "./icons/Instagram";
-import Tiktok from "./icons/Tiktok";
-import Facebook from "./icons/Facebook";
-import Pinterest from "./icons/Pinterest";
+import YouTube from '@/components/icons/Youtube';
+import Instagram from '@/components/icons/Instagram';
+import Tiktok from '@/components/icons/Tiktok';
+import Facebook from '@/components/icons/Facebook';
+import Pinterest from '@/components/icons/Pinterest';
+
+const iconsClasses = 'transition-all hover:scale-125 duration-500';
 
 export function End() {
   return (
-    <div className="flex h-screen w-full items-center justify-center px-4 py-8 font-sans">
-      <div className="flex w-full max-w-md flex-col items-center">
-        <h2 className="mb-6 text-center text-4xl font-semibold text-white">
-          ¡Felicidades por dar el paso más importante! No solo te has registrado
-          a un taller, acabas de invertir en tu habilidad más poderosa: la de
-          crear. Bienvenido al camino donde la lógica fluye, la intuición se
-          agudiza y los resultados vibran. ¡Atent@ a tu correo!
+    <div className="flex h-screen w-full items-center justify-center bg-white px-4 py-8 font-sans">
+      <div className="flex w-full max-w-md flex-col items-center gap-y-4">
+        <h2 className="text-slack-purple mb-6 text-center text-xl font-bold">
+          ¡Felicidades por dar el paso más importante! No solo te has registrado a un taller, acabas
+          de invertir en tu habilidad más poderosa: la de CREAR!!.
         </h2>
-        <p>
-          Esto es solo el comienzo de nuestro viaje juntos. Me encantaría
-          conectar contigo personalmente. Sígueme en mis redes y envíame un
-          mensaje directo contándome qué es lo que más te emociona crear.
+        <p className="text-slack-purple mb-6 text-center text-base font-semibold italic">
+          Bienvenido al camino donde{' '}
+          <b>la LÓGICA fluye, la INTUICIÓN se agudiza y los RESULTADOS vibran</b>. Sígueme en mis
+          redes y envíame un mensaje directo contándome qué es lo que más te emociona crear.
           ¡Prometo leerlos todos!
         </p>
-        <div className="flex gap-4">
-          <Button
-            variant="slack"
-            className="bg-button-slack"
-            onClick={() =>
-              window.open("https://www.youtube.com/@jun4automation", "_blank")
-            }
+        <div className="flex gap-8">
+          <a
+            href="https://www.youtube.com/@jun4automation"
+            target="_blank"
+            className={iconsClasses}
           >
-            <YouTube />
-          </Button>
-          <Button variant="slack">
-            <Tiktok />
-          </Button>
-          <Button variant="slack">
-            <Instagram />
-          </Button>
-          <Button variant="slack">
-            <Facebook />
-          </Button>
-          <Button variant="slack">
-            <Pinterest />
-          </Button>
+            <YouTube size={3} />
+          </a>
+          <a href="https://www.tiktok.com/@jun4automation" target="_blank" className={iconsClasses}>
+            <Tiktok size={3} />
+          </a>
+          <a
+            href="https://www.instagram.com/jun4automation/"
+            target="_blank"
+            className={iconsClasses}
+          >
+            <Instagram size={3} />
+          </a>
+          <a
+            href="https://www.facebook.com/jun4automation/"
+            target="_blank"
+            className={iconsClasses}
+          >
+            <Facebook size={3} />
+          </a>
+          <a
+            href="https://www.pinterest.com/jun4automation/"
+            target="_blank"
+            className={iconsClasses}
+          >
+            <Pinterest size={3} />
+          </a>
         </div>
-        <p>Ya puedes cerrar esta venta. ¡Nos vemos en vivo!</p>
+        <p className="text-slack-purple mt-6 text-center text-base font-semibold">
+          ¡Atent@ a tu correo ... Nos vemos en vivo! Ya puedes cerrar esta venta.
+        </p>
       </div>
     </div>
   );

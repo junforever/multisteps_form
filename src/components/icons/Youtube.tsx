@@ -1,9 +1,14 @@
-import type { SVGProps } from "react";
-const YouTube = (props: SVGProps<SVGSVGElement>) => (
+import type { SVGProps } from 'react';
+
+interface iconProps extends SVGProps<SVGSVGElement> {
+  size: number;
+}
+
+const YouTube = (props: iconProps) => (
   <svg
     viewBox="0 0 256 180"
-    width="1em"
-    height="1em"
+    width={`${props.size}rem`}
+    height={`${props.size}rem`}
     xmlns="http://www.w3.org/2000/svg"
     preserveAspectRatio="xMidYMid"
     {...props}

@@ -55,7 +55,7 @@ const labelStyle = tv({
   variants: {
     variant: {
       default: 'font-medium text-white',
-      slack: 'text-slack-dark-purple font-extrabold',
+      slack: 'text-slack-purple font-bold',
     },
   },
 });

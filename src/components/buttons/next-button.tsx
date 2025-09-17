@@ -1,22 +1,20 @@
 // components/buttons/next-button.tsx
-import type { ComponentPropsWithoutRef } from "react";
+import type { ComponentPropsWithoutRef } from 'react';
 
-import { Button } from "../button";
-import { useMultiStep } from "@/multi-step";
+import { Button } from '../button';
+import { useMultiStep } from '@/multi-step';
 
-export function NextButton({
-  children,
-  ...props
-}: ComponentPropsWithoutRef<"button">) {
+type variant = 'primary' | 'secondary' | 'slack';
+
+interface NextButtonProps extends ComponentPropsWithoutRef<'button'> {
+  variant: variant;
+}
+
+export function NextButton({ children, variant, ...props }: NextButtonProps) {
   const { status } = useMultiStep();
   return (
-    <Button
-      type="submit"
-      variant="slack"
-      disabled={status.submitting}
-      {...props}
-    >
-      {status.submitting ? "Submitting..." : children}
+    <Button type="submit" variant={variant} disabled={status.submitting} {...props}>
+      {status.submitting ? 'Submitting...' : children}
     </Button>
   );
 }

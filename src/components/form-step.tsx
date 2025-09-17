@@ -1,9 +1,22 @@
 // components/form-step.tsx
-import type { ReactNode } from "react";
-import type { DefaultValues, Resolver } from "react-hook-form";
+import { type ReactNode } from 'react';
+import type { DefaultValues, Resolver } from 'react-hook-form';
 
-import { FormProvider, useForm } from "react-hook-form";
-import { useMultiStep } from "@/multi-step";
+import { FormProvider, useForm } from 'react-hook-form';
+import { useMultiStep } from '@/multi-step';
+import { tv } from 'tailwind-variants';
+
+type variant = 'default' | 'slack';
+
+const stepHeading = tv({
+  base: 'mb-6 text-center text-4xl font-semibold',
+  variants: {
+    variant: {
+      default: 'text-white',
+      slack: 'text-slack-dark-purple',
+    },
+  },
+});
 
 interface FormStepProps<T extends Record<string, unknown>> {
   defaultValues: DefaultValues<T>;
@@ -18,6 +31,7 @@ export function FormStep<T extends Record<string, unknown>>({
 }: FormStepProps<T>) {
   const form = useForm({ defaultValues, resolver });
   const { onNext, status } = useMultiStep();
+
   return (
     <form
       onSubmit={form.handleSubmit(onNext)}
@@ -38,15 +52,12 @@ export function FormStepContent({ children }: FormStepContentProps) {
 }
 
 interface FormStepHeadingProps {
+  variant: variant;
   children: ReactNode;
 }
 
-export function FormStepHeading({ children }: FormStepHeadingProps) {
-  return (
-    <h2 className="mb-6 text-center text-4xl font-semibold text-white">
-      {children}
-    </h2>
-  );
+export function FormStepHeading({ variant, children }: FormStepHeadingProps) {
+  return <h2 className={stepHeading({ variant })}>{children}</h2>;
 }
 
 interface FormStepInputsProps {
@@ -54,7 +65,7 @@ interface FormStepInputsProps {
 }
 
 export function FormStepInputs({ children }: FormStepInputsProps) {
-  return <div className="mb-6 flex flex-col gap-4">{children}</div>;
+  return <div className="mb-6 flex flex-col gap-6">{children}</div>;
 }
 
 interface FormStepRowProps {

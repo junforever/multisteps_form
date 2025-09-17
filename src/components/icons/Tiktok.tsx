@@ -1,11 +1,16 @@
-import type { SVGProps } from "react";
-const TikTok = (props: SVGProps<SVGSVGElement>) => (
+import type { SVGProps } from 'react';
+
+interface iconProps extends SVGProps<SVGSVGElement> {
+  size: number;
+}
+
+const TikTok = (props: iconProps) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     preserveAspectRatio="xMidYMid"
     viewBox="0 0 256 290"
-    width="1em"
-    height="1em"
+    width={`${props.size}rem`}
+    height={`${props.size}rem`}
     {...props}
   >
     <path

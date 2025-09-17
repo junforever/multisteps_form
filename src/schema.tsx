@@ -79,11 +79,11 @@ export const schema: Schema<Values, object, Params> = [
               )}
             >
               <FormStepContent>
-                <p className="mb-6 text-center text-base font-semibold text-white italic">
+                <p className="text-slack-purple mb-6 text-center text-base font-semibold italic">
                   "Estás a un paso de dejar de ser un espectador y convertirte en un creador. El
                   viaje comienza aquí."
                 </p>
-                <FormStepHeading>Ingresa tus datos</FormStepHeading>
+                <FormStepHeading variant="slack">Ingresa tus datos</FormStepHeading>
                 <FormStepInputs>
                   <FormStepRow>
                     <TextInput
@@ -128,7 +128,9 @@ export const schema: Schema<Values, object, Params> = [
                     />
                   </FormStepRow>
                 </FormStepInputs>
-                <NextButton className="mt-2">Siguiente</NextButton>
+                <NextButton className="mt-2" variant="slack">
+                  Siguiente
+                </NextButton>
               </FormStepContent>
             </FormStep>
           </MultiStep>
@@ -163,17 +165,18 @@ export const schema: Schema<Values, object, Params> = [
               )}
             >
               <FormStepContent>
-                <p className="mb-6 text-center text-base font-semibold text-white italic">
+                <p className="text-slack-purple mb-6 text-center text-base font-semibold italic">
                   "¡Estás a solo un clic de la meta! Estas preguntas nos ayudan a dibujar el plano
                   perfecto para lo que vamos a construir juntos."
                 </p>
-                <FormStepHeading>Experiencia Previa</FormStepHeading>
+                <FormStepHeading variant="slack">Experiencia Previa</FormStepHeading>
                 <FormStepInputs>
                   <FormStepRow>
                     <Select
                       name="leadKnowledge"
                       label="¿Cuál es tu nivel de experiencia con herramientas de automatización o low-code?"
                       placeholder="Selecciona tu nivel de experiencia"
+                      variant="slack"
                       options={[
                         {
                           value: 'beginner',
@@ -195,6 +198,7 @@ export const schema: Schema<Values, object, Params> = [
                       name="leadGoal"
                       label="¿Qué es lo que más te motiva a aprender sobre n8n y automatización con IA?"
                       placeholder="Selecciona tu motivación principal"
+                      variant="slack"
                       options={[
                         {
                           value: 'businnesAutomation',
@@ -224,12 +228,13 @@ export const schema: Schema<Values, object, Params> = [
                     <Checkbox
                       name="consent"
                       label="Acepto recibir correos sobre las 4 clases gratuitas de n8n y futuros emails de marketing."
+                      variant="slack"
                     />
                   </FormStepRow>
                 </FormStepInputs>
                 <FormStepRow>
-                  <BackButton>Anterior</BackButton>
-                  <NextButton>Enviar</NextButton>
+                  <BackButton variant="slack">Anterior</BackButton>
+                  <NextButton variant="slack">Enviar</NextButton>
                 </FormStepRow>
               </FormStepContent>
             </FormStep>

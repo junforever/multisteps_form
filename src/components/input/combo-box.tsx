@@ -33,7 +33,7 @@ const labelStyle = tv({
   variants: {
     variant: {
       default: 'font-medium text-white',
-      slack: 'text-slack-dark-purple font-extrabold',
+      slack: 'text-slack-purple font-bold',
     },
   },
 });
@@ -55,7 +55,7 @@ const input = tv({
 });
 
 const inputChevronIcon = tv({
-  base: 'size-4',
+  base: 'size-5',
   variants: {
     variant: {
       default: 'fill-white/60 group-data-hover:fill-white',
@@ -68,8 +68,8 @@ const comboxOptions = tv({
   base: 'h-60 w-(--input-width) rounded-xl border p-1 transition duration-100 ease-in [--anchor-gap:--spacing(1)] empty:invisible data-leave:data-closed:opacity-0',
   variants: {
     variant: {
-      default: 'border-white/5 bg-black/95',
-      slack: 'border-neutral-500 bg-white/95',
+      default: 'border-white/5 bg-black',
+      slack: 'border-neutral-500 bg-white',
     },
   },
 });
@@ -79,7 +79,7 @@ const comboxOption = tv({
   variants: {
     variant: {
       default: 'data-focus:bg-white/10',
-      slack: 'data-focus:bg-slack-purple/40',
+      slack: 'data-focus:bg-slack-purple/40 text-zinc-900 data-active:text-white',
     },
   },
 });
@@ -89,7 +89,7 @@ const comboxOptionLabel = tv({
   variants: {
     variant: {
       default: 'text-white',
-      slack: 'text-zinc-900',
+      slack: 'data-focus:text-white',
     },
   },
 });
@@ -132,7 +132,7 @@ export default function ComboBox<Id extends string, Label extends string>({
   return (
     <Field className="w-full">
       <Label className={labelStyle({ variant: variant })}>
-        {label} {required && <span className="text-red-400">*</span>}
+        {label} {required && <span className="text-red-600">*</span>}
       </Label>
       <Combobox
         value={selected}
