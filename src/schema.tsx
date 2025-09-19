@@ -181,15 +181,15 @@ export const schema: Schema<Values, object, Params> = [
                       variant="slack"
                       options={[
                         {
-                          value: 'beginner',
+                          value: 'novato',
                           label: 'Quiero aprender, ¡soy totalmente nuevo en esto!',
                         },
                         {
-                          value: 'intermediate',
+                          value: 'intermedio',
                           label: 'He utilizado poco herramientas como n8n, Make, etc.',
                         },
                         {
-                          value: 'advance',
+                          value: 'avanzado',
                           label: 'Ya domino las bases y construyo cosas en n8n.',
                         },
                       ]}
@@ -203,24 +203,24 @@ export const schema: Schema<Values, object, Params> = [
                       variant="slack"
                       options={[
                         {
-                          value: 'businnesAutomation',
+                          value: 'automatizacion_negocio',
                           label: 'Optimizar y automatizar tareas en mi trabajo o negocio.',
                         },
                         {
-                          value: 'productDevelopment',
+                          value: 'desarrollo_producto',
                           label: 'Crear un nuevo producto, servicio o idea de negocio.',
                         },
                         {
-                          value: 'professionalSkill',
+                          value: 'habilidad_profesional',
                           label:
                             'Aprender una habilidad nueva y valiosa para mi carrera profesional.',
                         },
                         {
-                          value: 'personalInterest',
+                          value: 'interes_profesional',
                           label: 'Simplemente por curiosidad y para crear proyectos personales.',
                         },
                         {
-                          value: 'other',
+                          value: 'otro',
                           label: 'Otro motivo.',
                         },
                       ]}
