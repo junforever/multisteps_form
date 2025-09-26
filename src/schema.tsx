@@ -176,21 +176,25 @@ export const schema: Schema<Values, object, Params> = [
                   <FormStepRow>
                     <Select
                       name="leadKnowledge"
-                      label="¿Cuál es tu nivel de experiencia con herramientas de automatización o low-code?"
+                      label="¿Del 0 al Tony Stark, que tanto sabes de automatización y herramientas low-code?"
                       placeholder="Selecciona tu nivel de experiencia"
                       variant="slack"
                       options={[
                         {
+                          value: 'sin_experiencia',
+                          label: 'Cavernícola Digital, ¡soy totalmente nuevo en esto!',
+                        },
+                        {
                           value: 'novato',
-                          label: 'Quiero aprender, ¡soy totalmente nuevo en esto!',
+                          label: 'Novato, Se conectar nodos y a veces hasta desconectarlos.',
                         },
                         {
                           value: 'intermedio',
-                          label: 'He utilizado poco herramientas como n8n, Make, etc.',
+                          label: 'Medio, Copié un par de flujos y, sorprendentemente, funcionan.',
                         },
                         {
                           value: 'avanzado',
-                          label: 'Ya domino las bases y construyo cosas en n8n.',
+                          label: 'Pro, ya he construido a mi propio Jarvis!.',
                         },
                       ]}
                     />
@@ -198,30 +202,30 @@ export const schema: Schema<Values, object, Params> = [
                   <FormStepRow>
                     <Select
                       name="leadGoal"
-                      label="¿Qué es lo que más te motiva a aprender sobre n8n y automatización con IA?"
+                      label="Cuando piensas en n8n + IA, ¿qué es lo que más te emociona conseguir?"
                       placeholder="Selecciona tu motivación principal"
                       variant="slack"
                       options={[
                         {
                           value: 'automatizacion_negocio',
-                          label: 'Optimizar y automatizar tareas en mi trabajo o negocio.',
+                          label: 'Quiero que mi negocio trabaje hasta cuando yo duermo.',
                         },
                         {
                           value: 'desarrollo_producto',
-                          label: 'Crear un nuevo producto, servicio o idea de negocio.',
+                          label:
+                            'Fabricar productos estilo "mini-Jarvis" sin un equipo de 100 devs.',
                         },
                         {
                           value: 'habilidad_profesional',
-                          label:
-                            'Aprender una habilidad nueva y valiosa para mi carrera profesional.',
+                          label: 'Ser el de las soluciones mágicas en la oficina.',
                         },
                         {
-                          value: 'interes_profesional',
-                          label: 'Simplemente por curiosidad y para crear proyectos personales.',
+                          value: 'interes_personal',
+                          label: 'Quiero ser el Tony Stark de mi casa.',
                         },
                         {
                           value: 'otro',
-                          label: 'Otro motivo.',
+                          label: 'No está en la lista, pero es épico!',
                         },
                       ]}
                     />
