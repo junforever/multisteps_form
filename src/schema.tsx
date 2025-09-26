@@ -4,7 +4,7 @@ import type { Schema, Form, Return } from '@formity/react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 
-import { FormStepContainer } from './components/form-step-container';
+import { FormStepContainer } from '@/components/form-step-container';
 
 import {
   FormStep,
@@ -12,23 +12,24 @@ import {
   FormStepHeading,
   FormStepInputs,
   FormStepRow,
-} from './components/form-step';
+} from '@/components/form-step';
 
-import ComboBox from './components/input/combo-box';
-import { Select } from './components/input/select';
-import { TextInput } from './components/input/text-input';
-import countries_es from './assets/countries_es.json';
-import { NextButton } from './components/buttons/next-button';
-import { BackButton } from './components/buttons/back-button';
-import { Checkbox } from './components/input/checkbox';
+import ComboBox from '@/components/input/combo-box';
+import { Select } from '@/components/input/select';
+import { TextInput } from '@/components/input/text-input';
+import countries_es from '@/assets/countries_es.json';
+import { NextButton } from '@/components/buttons/next-button';
+import { BackButton } from '@/components/buttons/back-button';
+import { Checkbox } from '@/components/input/checkbox';
+import type { useTurnstile } from '@/hooks/useTurnstile';
 
-import type { FormityStatus } from './types';
+import type { FormityStatus } from '@/types';
 
-import { MultiStep } from './multi-step';
+import { MultiStep } from '@/multi-step';
 
 export type Values = [
   Form<{ name: string; surname: string; email: string; country: string }>,
-  Form<{ leadKnowledge: string; leadGoal: string; consent: boolean }>,
+  Form<{ leadKnowledge: string; leadGoal: string; consent: boolean; token: string }>,
   Return<{
     name: string;
     surname: string;
@@ -37,12 +38,14 @@ export type Values = [
     leadKnowledge: string;
     leadGoal: string;
     consent: boolean;
+    token: string;
   }>,
 ];
 
 export type Params = {
   status: FormityStatus;
   onChangeStatus: (status: FormityStatus) => void;
+  turnstile: ReturnType<typeof useTurnstile>;
 };
 
 export const schema: Schema<Values, object, Params> = [
@@ -67,10 +70,10 @@ export const schema: Schema<Values, object, Params> = [
               defaultValues={values}
               resolver={zodResolver(
                 z.object({
-                  name: z.string().min(2, { message: 'Nombre es requerido' }).max(20, {
+                  name: z.string().min(2, { message: 'Nombre es requerido' }).max(30, {
                     message: 'Nombre debe tener al menos 2 caracteres',
                   }),
-                  surname: z.string().min(2, { message: 'Apellido es requerido' }).max(20, {
+                  surname: z.string().min(2, { message: 'Apellido es requerido' }).max(30, {
                     message: 'Apellido debe tener al menos 2 caracteres',
                   }),
                   email: z.string().email({ message: 'Email es requerido' }),
@@ -128,6 +131,7 @@ export const schema: Schema<Values, object, Params> = [
                     />
                   </FormStepRow>
                 </FormStepInputs>
+                <div ref={params.turnstile.widgetRef} className="hidden" />
                 <NextButton className="mt-2" variant="slack">
                   Siguiente
                 </NextButton>
@@ -144,113 +148,118 @@ export const schema: Schema<Values, object, Params> = [
         leadKnowledge: ['', []],
         leadGoal: ['', []],
         consent: [false, []],
+        token: ['', []],
       }),
-      render: ({ values, params, onNext, onBack }) => (
-        <FormStepContainer variant="slack" progress={{ numberOfSteps: 2, currentStep: 2 }}>
-          <MultiStep
-            id="leadKnowledge"
-            onNext={onNext}
-            onBack={onBack}
-            status={params.status}
-            onChangeStatus={params.onChangeStatus}
-          >
-            <FormStep
-              defaultValues={values}
-              resolver={zodResolver(
-                z.object({
-                  leadKnowledge: z.string(),
-                  leadGoal: z.string(),
-                  consent: z.boolean().refine(val => val === true, {
-                    message: 'Debes aceptar los términos para continuar.',
-                  }),
-                })
-              )}
+      render: ({ values, params, onNext, onBack }) => {
+        return (
+          <FormStepContainer variant="slack" progress={{ numberOfSteps: 2, currentStep: 2 }}>
+            <MultiStep
+              id="leadKnowledge"
+              onNext={onNext}
+              onBack={onBack}
+              status={params.status}
+              onChangeStatus={params.onChangeStatus}
             >
-              <FormStepContent>
-                <p className="text-slack-purple mb-6 text-center text-base font-semibold italic">
-                  "¡Estás a solo un clic de la meta! Estas preguntas nos ayudan a dibujar el plano
-                  perfecto para lo que vamos a construir juntos."
-                </p>
-                <FormStepHeading variant="slack">Experiencia Previa</FormStepHeading>
-                <FormStepInputs>
+              <FormStep
+                defaultValues={{ ...values, token: params.turnstile.token }}
+                resolver={zodResolver(
+                  z.object({
+                    leadKnowledge: z.string(),
+                    leadGoal: z.string(),
+                    consent: z.boolean().refine(val => val === true, {
+                      message: 'Debes aceptar los términos para continuar.',
+                    }),
+                    token: z.string({ message: 'Captcha invalido' }),
+                  })
+                )}
+              >
+                <FormStepContent>
+                  <p className="text-slack-purple mb-6 text-center text-base font-semibold italic">
+                    "¡Estás a solo un clic de la meta! Estas preguntas nos ayudan a dibujar el plano
+                    perfecto para lo que vamos a construir juntos."
+                  </p>
+                  <FormStepHeading variant="slack">Experiencia Previa</FormStepHeading>
+                  <FormStepInputs>
+                    <FormStepRow>
+                      <Select
+                        name="leadKnowledge"
+                        label="¿Del 0 al Tony Stark, que tanto sabes de automatización y herramientas low-code?"
+                        placeholder="Selecciona tu nivel de experiencia"
+                        variant="slack"
+                        options={[
+                          {
+                            value: 'sin_experiencia',
+                            label: 'Cavernícola Digital, ¡soy totalmente nuevo en esto!',
+                          },
+                          {
+                            value: 'novato',
+                            label: 'Novato, Se conectar nodos y a veces hasta desconectarlos.',
+                          },
+                          {
+                            value: 'intermedio',
+                            label: 'Medio, Copié un par de flujos y, sorprendentemente, funcionan.',
+                          },
+                          {
+                            value: 'avanzado',
+                            label: 'Pro, ya he construido a mi propio Jarvis!.',
+                          },
+                        ]}
+                      />
+                    </FormStepRow>
+                    <FormStepRow>
+                      <Select
+                        name="leadGoal"
+                        label="Cuando piensas en n8n + IA, ¿qué es lo que más te emociona conseguir?"
+                        placeholder="Selecciona tu motivación principal"
+                        variant="slack"
+                        options={[
+                          {
+                            value: 'automatizacion_negocio',
+                            label: 'Quiero que mi negocio trabaje hasta cuando yo duermo.',
+                          },
+                          {
+                            value: 'desarrollo_producto',
+                            label:
+                              'Fabricar productos estilo "mini-Jarvis" sin un equipo de 100 devs.',
+                          },
+                          {
+                            value: 'habilidad_profesional',
+                            label: 'Ser el de las soluciones mágicas en la oficina.',
+                          },
+                          {
+                            value: 'interes_personal',
+                            label: 'Quiero ser el Tony Stark de mi casa.',
+                          },
+                          {
+                            value: 'otro',
+                            label: 'No está en la lista, pero es épico!',
+                          },
+                        ]}
+                      />
+                    </FormStepRow>
+                    <FormStepRow>
+                      <Checkbox
+                        name="consent"
+                        label="Acepto recibir correos sobre las 4 clases gratuitas de n8n y futuros emails de marketing."
+                        variant="slack"
+                      />
+                    </FormStepRow>
+                  </FormStepInputs>
                   <FormStepRow>
-                    <Select
-                      name="leadKnowledge"
-                      label="¿Del 0 al Tony Stark, que tanto sabes de automatización y herramientas low-code?"
-                      placeholder="Selecciona tu nivel de experiencia"
-                      variant="slack"
-                      options={[
-                        {
-                          value: 'sin_experiencia',
-                          label: 'Cavernícola Digital, ¡soy totalmente nuevo en esto!',
-                        },
-                        {
-                          value: 'novato',
-                          label: 'Novato, Se conectar nodos y a veces hasta desconectarlos.',
-                        },
-                        {
-                          value: 'intermedio',
-                          label: 'Medio, Copié un par de flujos y, sorprendentemente, funcionan.',
-                        },
-                        {
-                          value: 'avanzado',
-                          label: 'Pro, ya he construido a mi propio Jarvis!.',
-                        },
-                      ]}
-                    />
+                    <div ref={params.turnstile.widgetRef} className="hidden" />
+                    <BackButton variant="slack">Anterior</BackButton>
+                    <NextButton variant="slack">Enviar</NextButton>
                   </FormStepRow>
-                  <FormStepRow>
-                    <Select
-                      name="leadGoal"
-                      label="Cuando piensas en n8n + IA, ¿qué es lo que más te emociona conseguir?"
-                      placeholder="Selecciona tu motivación principal"
-                      variant="slack"
-                      options={[
-                        {
-                          value: 'automatizacion_negocio',
-                          label: 'Quiero que mi negocio trabaje hasta cuando yo duermo.',
-                        },
-                        {
-                          value: 'desarrollo_producto',
-                          label:
-                            'Fabricar productos estilo "mini-Jarvis" sin un equipo de 100 devs.',
-                        },
-                        {
-                          value: 'habilidad_profesional',
-                          label: 'Ser el de las soluciones mágicas en la oficina.',
-                        },
-                        {
-                          value: 'interes_personal',
-                          label: 'Quiero ser el Tony Stark de mi casa.',
-                        },
-                        {
-                          value: 'otro',
-                          label: 'No está en la lista, pero es épico!',
-                        },
-                      ]}
-                    />
-                  </FormStepRow>
-                  <FormStepRow>
-                    <Checkbox
-                      name="consent"
-                      label="Acepto recibir correos sobre las 4 clases gratuitas de n8n y futuros emails de marketing."
-                      variant="slack"
-                    />
-                  </FormStepRow>
-                </FormStepInputs>
-                <FormStepRow>
-                  <BackButton variant="slack">Anterior</BackButton>
-                  <NextButton variant="slack">Enviar</NextButton>
-                </FormStepRow>
-              </FormStepContent>
-            </FormStep>
-          </MultiStep>
-        </FormStepContainer>
-      ),
+                </FormStepContent>
+              </FormStep>
+            </MultiStep>
+          </FormStepContainer>
+        );
+      },
     },
   },
   {
-    return: ({ name, surname, email, country, leadKnowledge, leadGoal, consent }) => ({
+    return: ({ name, surname, email, country, leadKnowledge, leadGoal, consent, token }) => ({
       name,
       surname,
       email,
@@ -258,6 +267,7 @@ export const schema: Schema<Values, object, Params> = [
       leadKnowledge,
       leadGoal,
       consent,
+      token,
     }),
   },
 ];

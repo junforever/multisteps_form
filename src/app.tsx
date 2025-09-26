@@ -1,13 +1,14 @@
 // app.tsx
-import { useCallback, useState } from 'react';
+import { useCallback, useState, useEffect } from 'react';
 
 import { Formity, type OnReturn } from '@formity/react';
 
-import { End } from './components/end';
+import { End } from '@/components/end';
 
-import { schema, type Values, type Params } from './schema';
+import { useTurnstile } from '@/hooks/useTurnstile';
+import { schema, type Values, type Params } from '@/schema';
 
-import type { Status } from './types';
+import type { Status } from '@/types';
 
 export default function App() {
   const [status, setStatus] = useState<Status>({
@@ -16,7 +17,22 @@ export default function App() {
     submitting: false,
   });
 
+  const turnstile = useTurnstile();
+
+  useEffect(() => {
+    if (turnstile.isLoaded && !turnstile.token && !turnstile.error) {
+      turnstile.execute();
+    }
+  }, [turnstile.isLoaded, turnstile.token, turnstile.error]);
+
   const onReturn = useCallback<OnReturn<Values>>(async output => {
+    if (!turnstile.token) {
+      turnstile.execute();
+      //TODO: agregar el alert y quitar el console
+      console.log('Captcha token vacio, recargando...');
+      return;
+    }
+
     setStatus({ type: 'formity', moving: false, submitting: true });
 
     // Show output in the console
@@ -33,10 +49,12 @@ export default function App() {
   }
 
   return (
-    <Formity<Values, object, Params>
-      schema={schema}
-      params={{ status, onChangeStatus: status => setStatus(status) }}
-      onReturn={onReturn}
-    />
+    <>
+      <Formity<Values, object, Params>
+        schema={schema}
+        params={{ status, onChangeStatus: status => setStatus(status), turnstile }}
+        onReturn={onReturn}
+      />
+    </>
   );
 }
