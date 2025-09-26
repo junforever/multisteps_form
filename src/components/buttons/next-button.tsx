@@ -1,7 +1,7 @@
 // components/buttons/next-button.tsx
 import type { ComponentPropsWithoutRef } from 'react';
 
-import { Button } from '../button';
+import { Button } from '@/components/button';
 import { useMultiStep } from '@/multi-step';
 
 type variant = 'primary' | 'secondary' | 'slack';
