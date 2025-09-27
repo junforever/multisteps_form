@@ -29,7 +29,7 @@ import { MultiStep } from '@/multi-step';
 
 export type Values = [
   Form<{ name: string; surname: string; email: string; country: string }>,
-  Form<{ leadKnowledge: string; leadGoal: string; consent: boolean; token: string }>,
+  Form<{ leadKnowledge: string; leadGoal: string; consent: boolean; turnstileToken: string }>,
   Return<{
     name: string;
     surname: string;
@@ -38,7 +38,7 @@ export type Values = [
     leadKnowledge: string;
     leadGoal: string;
     consent: boolean;
-    token: string;
+    turnstileToken: string;
   }>,
 ];
 
@@ -148,7 +148,7 @@ export const schema: Schema<Values, object, Params> = [
         leadKnowledge: ['', []],
         leadGoal: ['', []],
         consent: [false, []],
-        token: ['', []],
+        turnstileToken: ['', []],
       }),
       render: ({ values, params, onNext, onBack }) => {
         return (
@@ -161,7 +161,7 @@ export const schema: Schema<Values, object, Params> = [
               onChangeStatus={params.onChangeStatus}
             >
               <FormStep
-                defaultValues={{ ...values, token: params.turnstile.token }}
+                defaultValues={{ ...values, turnstileToken: params.turnstile.token }}
                 resolver={zodResolver(
                   z.object({
                     leadKnowledge: z.string(),
@@ -169,7 +169,7 @@ export const schema: Schema<Values, object, Params> = [
                     consent: z.boolean().refine(val => val === true, {
                       message: 'Debes aceptar los términos para continuar.',
                     }),
-                    token: z.string({ message: 'Captcha invalido' }),
+                    turnstileToken: z.string({ message: 'Captcha invalido' }),
                   })
                 )}
               >
@@ -259,7 +259,7 @@ export const schema: Schema<Values, object, Params> = [
     },
   },
   {
-    return: ({ name, surname, email, country, leadKnowledge, leadGoal, consent, token }) => ({
+    return: ({
       name,
       surname,
       email,
@@ -267,7 +267,16 @@ export const schema: Schema<Values, object, Params> = [
       leadKnowledge,
       leadGoal,
       consent,
-      token,
+      turnstileToken,
+    }) => ({
+      name,
+      surname,
+      email,
+      country,
+      leadKnowledge,
+      leadGoal,
+      consent,
+      turnstileToken,
     }),
   },
 ];
