@@ -22,7 +22,7 @@ export function End() {
     <div className="flex h-screen w-full items-center justify-center bg-white px-4 py-8 font-sans">
       <div className="flex w-full max-w-md flex-col items-center gap-y-4">
         <BlurText
-          text="¡Felicidades por dar el paso más importante! No solo te has registrado a un taller, acabas de invertir en tu habilidad más poderosa: la de CREAR!!.!"
+          text="¡Felicidades por dar el paso más importante! Esto no es solo un taller, es una inversión en tu habilidad más poderosa: la de CREAR!!!"
           delay={100}
           animateBy="words"
           direction="top"
@@ -34,10 +34,12 @@ export function End() {
           de invertir en tu habilidad más poderosa: la de CREAR!!.
         </h2> */}
         <p className={`italic ${pClasses} ${viewWelcome ? 'opacity-100' : 'opacity-0'}`}>
+          ¡Ya casi estás dentro! Te hemos enviado un <b>correo</b> a la dirección que registraste en
+          el formulario. Solo necesitas abrirlo y confirmar tu participación en el evento.
+          <br />
+          <br />
           Bienvenido al camino donde{' '}
-          <b>la LÓGICA fluye, la INTUICIÓN se agudiza y los RESULTADOS vibran</b>. Sígueme en mis
-          redes y envíame un mensaje directo contándome qué es lo que más te emocionaría crear.
-          ¡Prometo leerlos todos!
+          <b>la LÓGICA fluye, la INTUICIÓN se agudiza y los RESULTADOS vibran</b>.
         </p>
         <ElectricBorder
           color="#611f69"
@@ -85,7 +87,8 @@ export function End() {
           </div>
         </ElectricBorder>
         <p className={`mt-6 ${pClasses} ${viewWelcome ? 'opacity-100' : 'opacity-0'}`}>
-          ¡Atent@ a tu correo ... Nos vemos en vivo!
+          Sígueme en mis redes y envíame un mensaje directo contándome: qué es lo que más te
+          emocionaría crear? ¡Prometo leerlos todos ... Nos vemos en vivo!
         </p>
         {viewWelcome && (
           <SplitText

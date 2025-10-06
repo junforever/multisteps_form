@@ -164,8 +164,8 @@ export const schema: Schema<Values, object, Params> = [
                 defaultValues={{ ...values, turnstileToken: params.turnstile.token }}
                 resolver={zodResolver(
                   z.object({
-                    leadKnowledge: z.string(),
-                    leadGoal: z.string(),
+                    leadKnowledge: z.string().min(1, { message: 'Campo requerido' }),
+                    leadGoal: z.string().min(1, { message: 'Campo requerido' }),
                     consent: z.boolean().refine(val => val === true, {
                       message: 'Debes aceptar los términos para continuar.',
                     }),

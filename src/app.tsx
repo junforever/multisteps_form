@@ -55,8 +55,6 @@ export default function App() {
 
         const { turnstileToken, ...formData } = output;
 
-        console.log('formulario', output);
-
         const resp = await fetch(import.meta.env.VITE_SUBMIT_API_URL, {
           method: 'POST',
           headers: {
@@ -69,23 +67,22 @@ export default function App() {
           }),
         });
 
-        console.log('Servidor', resp);
-
-        if (!resp.ok) {
-          throw new Error('Error enviando el formulario, por favor intente más tarde');
-        }
         const respData = await resp.json();
 
-        console.log(respData);
-        //setStatus({ type: 'end' });
+        if (!resp.ok || !respData.success) {
+          throw new Error(
+            //respData.message ||
+            'Error enviando el formulario, por favor intente más tarde'
+          );
+        }
+
+        setStatus({ type: 'end' });
       } catch (error) {
+        const isError = error instanceof Error;
         setModalProps({
           title: 'Error en el Registro',
-          message:
-            error instanceof Error
-              ? error.message
-              : 'Error en el servidor, por favor intente más tarde',
-          closeButtonLabel: 'Ok, lo intentaré más tarde!',
+          message: isError ? error.message : 'Error en el servidor, por favor intente más tarde',
+          closeButtonLabel: isError ? 'Ok, lo entiendo!' : 'Ok, lo intentaré más tarde!',
           modalOpen: true,
           redirectOnClose: '', //'https://www.youtube.com/@jun4automation',
         });
