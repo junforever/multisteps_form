@@ -1,54 +1,56 @@
-# React + TypeScript + Vite
+# Formulario Multi-Pasos con Animaciones
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Este proyecto es una implementación de un formulario web avanzado de varios pasos, diseñado para ofrecer una experiencia de usuario fluida y dinámica. La aplicación está construida con tecnologías modernas de frontend y demuestra cómo integrar validación de datos, animaciones y protección anti-bots en un solo flujo.
 
-Currently, two official plugins are available:
+## Características Principales
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+-   **Formulario Multi-Pasos**: Guía al usuario a través de diferentes secciones del formulario de manera secuencial.
+-   **Animaciones Fluidas**: Utiliza `GSAP` y `Framer Motion` para crear transiciones suaves y atractivas entre los pasos del formulario.
+-   **Validación de Esquemas**: Emplea `Zod` para definir esquemas de validación robustos y `react-hook-form` para gestionar el estado del formulario en tiempo real.
+-   **Gestión de Estado Centralizada**: La lógica del formulario es manejada por `@formity/react`, simplificando la orquestación de los pasos y los datos.
+-   **Protección Anti-Bots**: Integra Cloudflare Turnstile para asegurar que los envíos provienen de usuarios humanos.
+-   **Diseño Moderno**: La interfaz está estilizada con `Tailwind CSS` para un diseño limpio y responsivo.
 
-## Expanding the ESLint configuration
+## Tecnologías Utilizadas
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+-   **Framework**: [React](https://react.dev/) 19
+-   **Bundler**: [Vite](https://vitejs.dev/)
+-   **Lenguaje**: [TypeScript](https://www.typescriptlang.org/)
+-   **Formularios**:
+    -   [@formity/react](https://formity.dev/)
+    -   [React Hook Form](https://react-hook-form.com/)
+    -   [Zod](https://zod.dev/)
+-   **Animación**:
+    -   [GSAP](https://gsap.com/)
+    -   [Framer Motion](https://www.framer.com/motion/)
+-   **Estilos**: [Tailwind CSS](https://tailwindcss.com/)
+-   **Protección**: [Cloudflare Turnstile](https://www.cloudflare.com/products/turnstile/)
 
-```js
-export default tseslint.config({
-  extends: [
-    // Remove ...tseslint.configs.recommended and replace with this
-    ...tseslint.configs.recommendedTypeChecked,
-    // Alternatively, use this for stricter rules
-    ...tseslint.configs.strictTypeChecked,
-    // Optionally, add this for stylistic rules
-    ...tseslint.configs.stylisticTypeChecked,
-  ],
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
-```
+## Instalación y Uso
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Para ejecutar este proyecto localmente, sigue estos pasos:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+1.  **Clonar el repositorio:**
+    ```bash
+    git clone <URL-DEL-REPOSITORIO>
+    cd <NOMBRE-DEL-DIRECTORIO>
+    ```
 
-export default tseslint.config({
-  plugins: {
-    // Add the react-x and react-dom plugins
-    'react-x': reactX,
-    'react-dom': reactDom,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended typescript rules
-    ...reactX.configs['recommended-typescript'].rules,
-    ...reactDom.configs.recommended.rules,
-  },
-})
-```
+2.  **Instalar dependencias:**
+    Se recomienda usar `pnpm` como gestor de paquetes.
+    ```bash
+    pnpm install
+    ```
+
+3.  **Configurar variables de entorno:**
+    Crea un archivo `.env` en la raíz del proyecto, basándote en el archivo `.env.sample`, y añade las claves necesarias (como la URL de la API y la clave del sitio de Turnstile).
+    ```
+    VITE_SUBMIT_API_URL=TU_API_ENDPOINT
+    VITE_TURNSTILE_SITE_KEY=TU_SITE_KEY_DE_TURNSTILE
+    ```
+
+4.  **Ejecutar el servidor de desarrollo:**
+    ```bash
+    pnpm dev
+    ```
+    La aplicación estará disponible en `http://localhost:5173`.
