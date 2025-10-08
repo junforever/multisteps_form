@@ -43,10 +43,23 @@ Para ejecutar este proyecto localmente, sigue estos pasos:
     ```
 
 3.  **Configurar variables de entorno:**
-    Crea un archivo `.env` en la raíz del proyecto, basándote en el archivo `.env.sample`, y añade las claves necesarias (como la URL de la API y la clave del sitio de Turnstile).
-    ```
+    Crea un archivo `.env` en la raíz del proyecto, basándote en el archivo `.env.sample`.
+
+    La variable `VITE_ENV` se utiliza para diferenciar entre entornos de desarrollo y producción. Si se establece en `dev`, la aplicación usará una clave de Turnstile específica para localhost. De lo contrario, utilizará la clave de producción.
+
+    Asegúrate de configurar las siguientes variables:
+    ```bash
+    # Define el entorno ('dev' para desarrollo)
+    VITE_ENV=dev
+
+    # URL del endpoint para enviar el formulario
     VITE_SUBMIT_API_URL=TU_API_ENDPOINT
-    VITE_TURNSTILE_SITE_KEY=TU_SITE_KEY_DE_TURNSTILE
+
+    # Clave de Turnstile para tu sitio en producción
+    VITE_TURNSTILE_SITE_KEY=TU_SITE_KEY_DE_PRODUCCION
+
+    # Clave de Turnstile para localhost (ya preconfigurada para pruebas)
+    VITE_TURNSTILE_LOCALHOST_KEY=1x00000000000000000000BB
     ```
 
 4.  **Ejecutar el servidor de desarrollo:**
