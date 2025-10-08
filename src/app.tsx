@@ -36,6 +36,7 @@ export default function App() {
 
   const onReturn = useCallback<OnReturn<Values>>(
     async output => {
+      const defaultErrorText = 'Error enviando el formulario, por favor intente más tarde';
       try {
         setStatus({ type: 'formity', moving: false, submitting: true });
 
@@ -70,21 +71,23 @@ export default function App() {
         const respData = await resp.json();
 
         if (!resp.ok || !respData.success) {
-          throw new Error(
-            //respData.message ||
-            'Error enviando el formulario, por favor intente más tarde'
-          );
+          throw new Error(respData.message || defaultErrorText);
         }
 
         setStatus({ type: 'end' });
       } catch (error) {
         const isError = error instanceof Error;
+
         setModalProps({
           title: 'Error en el Registro',
-          message: isError ? error.message : 'Error en el servidor, por favor intente más tarde',
+          message: isError
+            ? error.message === 'Failed to fetch'
+              ? defaultErrorText
+              : error.message
+            : 'Error en el servidor, por favor intente más tarde',
           closeButtonLabel: isError ? 'Ok, lo entiendo!' : 'Ok, lo intentaré más tarde!',
           modalOpen: true,
-          redirectOnClose: '', //'https://www.youtube.com/@jun4automation',
+          redirectOnClose: 'https://www.youtube.com/@jun4automation',
         });
         setStatus({ type: 'formity', moving: false, submitting: false });
       }

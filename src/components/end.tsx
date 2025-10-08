@@ -89,6 +89,9 @@ export function End() {
         <p className={`mt-6 ${pClasses} ${viewWelcome ? 'opacity-100' : 'opacity-0'}`}>
           Sígueme en mis redes y envíame un mensaje directo contándome: qué es lo que más te
           emocionaría crear? ¡Prometo leerlos todos ... Nos vemos en vivo!
+          <br />
+          <br />
+          Ya puedes cerrar esta ventana.
         </p>
         {viewWelcome && (
           <SplitText
