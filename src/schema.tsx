@@ -23,6 +23,7 @@ import { NextButton } from '@/components/buttons/next-button';
 import { BackButton } from '@/components/buttons/back-button';
 import { Checkbox } from '@/components/input/checkbox';
 import type { useTurnstile } from '@/hooks/useTurnstile';
+import { Logo } from '@/components/logo';
 
 import type { FormityStatus } from '@/types';
 
@@ -97,6 +98,7 @@ export const schema: Schema<Values, object, Params> = [
               )}
             >
               <FormStepContent>
+                <Logo />
                 <p className="text-slack-purple mb-6 text-center text-base font-semibold italic">
                   "Estás a un paso de dejar de ser un espectador y convertirte en un creador. El
                   viaje comienza aquí."
@@ -189,6 +191,7 @@ export const schema: Schema<Values, object, Params> = [
                 )}
               >
                 <FormStepContent>
+                  <Logo />
                   <p className="text-slack-purple mb-6 text-center text-base font-semibold italic">
                     "¡Estás a solo un clic de la meta! Estas preguntas nos ayudan a dibujar el plano
                     perfecto para lo que vamos a construir juntos."

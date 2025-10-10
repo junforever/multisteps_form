@@ -7,6 +7,7 @@ import Pinterest from '@/components/icons/Pinterest';
 import BlurText from '@/components/react-bits/BlurText';
 import ElectricBorder from '@/components/react-bits/ElectricBorder';
 import SplitText from '@/components/react-bits/SplitText';
+import { Logo } from '@/components/logo';
 
 const iconsClasses = 'transition-all hover:scale-125 duration-500';
 const pClasses =
@@ -21,6 +22,7 @@ export function End() {
   return (
     <div className="flex h-screen w-full items-center justify-center bg-white px-4 py-8 font-sans">
       <div className="flex w-full max-w-md flex-col items-center gap-y-4">
+        <Logo />
         <BlurText
           text="¡Felicidades por dar el paso más importante! Esto no es solo un taller, es una inversión en tu habilidad más poderosa: la de CREAR!!!"
           delay={100}

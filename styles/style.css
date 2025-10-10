@@ -17,8 +17,9 @@ input::-webkit-inner-spin-button {
 }
 
 /* Firefox */
-input[type="number"] {
+input[type='number'] {
   -moz-appearance: textfield;
+  appearance: textfield;
 }
 
 /* For Webkit-based browsers (Chrome, Safari and Opera) */
