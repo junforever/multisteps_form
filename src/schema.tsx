@@ -5,6 +5,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 
 import { FormStepContainer } from '@/components/form-step-container';
+import { capitalizeWords } from '@/utils/stringFunctions';
 
 import {
   FormStep,
@@ -70,12 +71,26 @@ export const schema: Schema<Values, object, Params> = [
               defaultValues={values}
               resolver={zodResolver(
                 z.object({
-                  name: z.string().min(2, { message: 'Nombre es requerido' }).max(30, {
-                    message: 'Nombre debe tener al menos 2 caracteres',
-                  }),
-                  surname: z.string().min(2, { message: 'Apellido es requerido' }).max(30, {
-                    message: 'Apellido debe tener al menos 2 caracteres',
-                  }),
+                  name: z
+                    .string()
+                    .trim()
+                    .regex(/^[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+$/, {
+                      message: 'Solo se permiten letras y espacios',
+                    })
+                    .min(2, { message: 'Nombre es requerido' })
+                    .max(30, {
+                      message: 'Nombre debe tener al menos 2 caracteres',
+                    }),
+                  surname: z
+                    .string()
+                    .trim()
+                    .regex(/^[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+$/, {
+                      message: 'Solo se permiten letras y espacios',
+                    })
+                    .min(2, { message: 'Apellido es requerido' })
+                    .max(30, {
+                      message: 'Apellido debe tener al menos 2 caracteres',
+                    }),
                   email: z.string().email({ message: 'Email es requerido' }),
                   country: z.string().min(1, { message: 'País es requerido' }),
                 })
@@ -269,8 +284,8 @@ export const schema: Schema<Values, object, Params> = [
       consent,
       turnstileToken,
     }) => ({
-      name,
-      surname,
+      name: capitalizeWords(name),
+      surname: capitalizeWords(surname),
       email,
       country,
       leadKnowledge,
