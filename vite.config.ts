@@ -4,6 +4,22 @@ import path from 'path';
 import tailwindcss from '@tailwindcss/vite';
 import type { IncomingMessage, ServerResponse } from 'http';
 import { visualizer } from 'rollup-plugin-visualizer';
+import viteCompression from 'vite-plugin-compression';
+
+// función para generar dinámicamente el nombre del archivo stats
+const getTimestampedFilename = () => {
+  const now = new Date();
+  const pad = (n: number) => String(n).padStart(2, '0');
+
+  const year = now.getFullYear();
+  const month = pad(now.getMonth() + 1);
+  const day = pad(now.getDate());
+  const hour = pad(now.getHours());
+  const minute = pad(now.getMinutes());
+  const second = pad(now.getSeconds());
+
+  return `stats_${year}_${month}_${day}_${hour}_${minute}_${second}.yml`;
+};
 
 // Plugin to set correct MIME type for webmanifest
 const webmanifestPlugin = (): Plugin => ({
@@ -28,10 +44,27 @@ export default defineConfig(({ mode }) => {
       tailwindcss(),
       webmanifestPlugin(),
       visualizer({
-        filename: 'dist/stats.yml',
+        filename: `stats/${getTimestampedFilename()}`,
         template: 'list', // 👉 genera un archivo yml en lugar de HTML
         brotliSize: true, // incluye tamaños Brotli
         gzipSize: true, // incluye tamaños Gzip
+      }),
+      // Generar gzip
+      viteCompression({
+        verbose: true, // Muestra info en consola
+        disable: false, // Activado
+        threshold: 10240, // Solo archivos mayores a 10KB
+        algorithm: 'gzip', // gzip
+        ext: '.gz',
+      }),
+
+      // Generar Brotli
+      viteCompression({
+        verbose: true,
+        disable: false,
+        threshold: 10240,
+        algorithm: 'brotliCompress', // Brotli
+        ext: '.br',
       }),
     ],
     resolve: {
@@ -44,6 +77,7 @@ export default defineConfig(({ mode }) => {
       port: parseInt(env.VITE_PORT || '5173'),
     },
     build: {
+      outDir: 'dist',
       rollupOptions: {
         output: {
           assetFileNames: assetInfo => {
