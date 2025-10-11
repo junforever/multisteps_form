@@ -41,6 +41,16 @@ export default defineConfig(({ mode }) => {
             }
             return 'assets/[name]-[hash][extname]';
           },
+          manualChunks: {
+            // React ecosystem
+            'react-vendor': ['react', 'react-dom'],
+            // Form libraries
+            'form-vendor': ['@formity/react', '@hookform/resolvers', 'react-hook-form'],
+            // Validation libraries
+            'validation-vendor': ['zod'],
+            // UI utilities
+            'ui-vendor': ['clsx', 'tailwind-merge'],
+          },
         },
       },
     },
