@@ -42,14 +42,23 @@ export default defineConfig(({ mode }) => {
             return 'assets/[name]-[hash][extname]';
           },
           manualChunks: {
-            // React ecosystem
+            // Core React (smaller chunk)
             'react-vendor': ['react', 'react-dom'],
-            // Form libraries
+            
+            // Heavy animation libraries
+            'animation-vendor': ['gsap', '@gsap/react', 'motion'],
+            
+            // UI libraries
+            'ui-vendor': ['@headlessui/react', '@heroicons/react', 'prism-react-renderer'],
+            
+            // Form handling
             'form-vendor': ['@formity/react', '@hookform/resolvers', 'react-hook-form'],
-            // Validation libraries
+            
+            // Validation
             'validation-vendor': ['zod'],
-            // UI utilities
-            'ui-vendor': ['clsx', 'tailwind-merge'],
+            
+            // Styling utilities
+            'style-vendor': ['clsx', 'tailwind-merge', 'tailwind-variants'],
           },
         },
       },
