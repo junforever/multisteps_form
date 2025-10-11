@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react';
 import path from 'path';
 import tailwindcss from '@tailwindcss/vite';
 import type { IncomingMessage, ServerResponse } from 'http';
+import { visualizer } from 'rollup-plugin-visualizer';
 
 // Plugin to set correct MIME type for webmanifest
 const webmanifestPlugin = (): Plugin => ({
@@ -22,7 +23,17 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
 
   return {
-    plugins: [react(), tailwindcss(), webmanifestPlugin()],
+    plugins: [
+      react(),
+      tailwindcss(),
+      webmanifestPlugin(),
+      visualizer({
+        filename: 'dist/stats.yml',
+        template: 'list', // 👉 genera un archivo yml en lugar de HTML
+        brotliSize: true, // incluye tamaños Brotli
+        gzipSize: true, // incluye tamaños Gzip
+      }),
+    ],
     resolve: {
       alias: {
         '@': path.resolve(__dirname, './src'),
@@ -44,19 +55,19 @@ export default defineConfig(({ mode }) => {
           manualChunks: {
             // Core React (smaller chunk)
             'react-vendor': ['react', 'react-dom'],
-            
+
             // Heavy animation libraries
             'animation-vendor': ['gsap', '@gsap/react', 'motion'],
-            
+
             // UI libraries
             'ui-vendor': ['@headlessui/react', '@heroicons/react', 'prism-react-renderer'],
-            
+
             // Form handling
             'form-vendor': ['@formity/react', '@hookform/resolvers', 'react-hook-form'],
-            
+
             // Validation
             'validation-vendor': ['zod'],
-            
+
             // Styling utilities
             'style-vendor': ['clsx', 'tailwind-merge', 'tailwind-variants'],
           },

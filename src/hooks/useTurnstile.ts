@@ -21,10 +21,7 @@ interface TurnstileOptions {
   appearance?: 'always' | 'execute' | 'interaction-only';
 }
 
-const TURNSTILE_SITE_KEY =
-  import.meta.env.VITE_ENV === 'dev'
-    ? import.meta.env.VITE_TURNSTILE_LOCALHOST_KEY
-    : import.meta.env.VITE_TURNSTILE_SITE_KEY;
+const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY;
 
 export function useTurnstile() {
   const [isLoaded, setIsLoaded] = useState(false);
