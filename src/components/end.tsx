@@ -20,7 +20,7 @@ export function End() {
   };
 
   return (
-    <div className="flex h-screen w-full items-center justify-center bg-white px-4 py-8 font-sans">
+    <div className="flex min-h-dvh w-full items-center justify-center bg-white px-4 py-8 font-sans">
       <div className="flex w-full max-w-md flex-col items-center gap-y-4">
         <Logo />
         <BlurText
@@ -28,14 +28,12 @@ export function End() {
           delay={100}
           animateBy="words"
           direction="top"
-          className="text-slack-dark-purple mb-8 justify-center text-2xl font-bold"
+          className="text-slack-dark-purple pointer-events-none mb-8 justify-center text-2xl font-bold select-none"
           onAnimationComplete={handleAnimationComplete}
         />
-        {/* <h2 className="text-slack-purple mb-6 text-center text-xl font-bold">
-          ¡Felicidades por dar el paso más importante! No solo te has registrado a un taller, acabas
-          de invertir en tu habilidad más poderosa: la de CREAR!!.
-        </h2> */}
-        <p className={`italic ${pClasses} ${viewWelcome ? 'opacity-100' : 'opacity-0'}`}>
+        <p
+          className={`pointer-events-none italic select-none ${pClasses} ${viewWelcome ? 'opacity-100' : 'opacity-0'}`}
+        >
           ¡Ya casi estás dentro! Te hemos enviado un <b>correo</b> a la dirección que registraste en
           el formulario. Solo necesitas abrirlo y confirmar tu participación en el evento.
           <br />
@@ -55,6 +53,7 @@ export function End() {
               href="https://www.youtube.com/@jun4automation"
               target="_blank"
               className={iconsClasses}
+              rel="noopener noreferrer"
             >
               <YouTube size={3} />
             </a>
@@ -62,6 +61,7 @@ export function End() {
               href="https://www.tiktok.com/@jun4automation"
               target="_blank"
               className={iconsClasses}
+              rel="noopener noreferrer"
             >
               <Tiktok size={3} />
             </a>
@@ -69,6 +69,7 @@ export function End() {
               href="https://www.instagram.com/jun4automation/"
               target="_blank"
               className={iconsClasses}
+              rel="noopener noreferrer"
             >
               <Instagram size={3} />
             </a>
@@ -76,6 +77,7 @@ export function End() {
               href="https://www.facebook.com/jun4automation/"
               target="_blank"
               className={iconsClasses}
+              rel="noopener noreferrer"
             >
               <Facebook size={3} />
             </a>
@@ -83,22 +85,25 @@ export function End() {
               href="https://www.pinterest.com/jun4automation/"
               target="_blank"
               className={iconsClasses}
+              rel="noopener noreferrer"
             >
               <Pinterest size={3} />
             </a>
           </div>
         </ElectricBorder>
-        <p className={`mt-6 ${pClasses} ${viewWelcome ? 'opacity-100' : 'opacity-0'}`}>
+        <p
+          className={`pointer-events-none mt-6 select-none ${pClasses} ${viewWelcome ? 'opacity-100' : 'opacity-0'}`}
+        >
           Sígueme en mis redes y envíame un mensaje directo contándome: qué es lo que más te
           emocionaría crear? ¡Prometo leerlos todos ... Nos vemos en vivo!
+          {/* <br />
           <br />
-          <br />
-          Ya puedes cerrar esta ventana.
+          Ya puedes cerrar esta ventana. */}
         </p>
         {viewWelcome && (
           <SplitText
             text="Ya puedes cerrar esta ventana."
-            className="text-slack-purple text-base font-semibold"
+            className="text-slack-purple pointer-events-none text-base font-semibold select-none"
             delay={100}
             duration={0.4}
             ease="power3.out"

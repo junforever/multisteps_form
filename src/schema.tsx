@@ -99,7 +99,7 @@ export const schema: Schema<Values, object, Params> = [
             >
               <FormStepContent>
                 <Logo />
-                <p className="text-slack-purple mb-6 text-center text-base font-semibold italic">
+                <p className="text-slack-purple pointer-events-none mb-6 text-center text-base font-semibold italic select-none">
                   "Estás a un paso de dejar de ser un espectador y convertirte en un creador. El
                   viaje comienza aquí."
                 </p>
@@ -192,7 +192,7 @@ export const schema: Schema<Values, object, Params> = [
               >
                 <FormStepContent>
                   <Logo />
-                  <p className="text-slack-purple mb-6 text-center text-base font-semibold italic">
+                  <p className="text-slack-purple pointer-events-none mb-6 text-center text-base font-semibold italic select-none">
                     "¡Estás a solo un clic de la meta! Estas preguntas nos ayudan a dibujar el plano
                     perfecto para lo que vamos a construir juntos."
                   </p>

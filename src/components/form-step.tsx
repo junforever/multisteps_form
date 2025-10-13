@@ -35,7 +35,7 @@ export function FormStep<T extends Record<string, unknown>>({
   return (
     <form
       onSubmit={form.handleSubmit(onNext)}
-      className="relative flex h-screen w-full items-center justify-center px-4 py-8 font-sans"
+      className="relative flex min-h-dvh w-full items-center justify-center px-4 py-8 font-sans"
       inert={status.submitting}
     >
       <FormProvider {...form}>{children}</FormProvider>

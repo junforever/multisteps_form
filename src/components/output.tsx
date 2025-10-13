@@ -1,6 +1,6 @@
-import { Highlight } from "prism-react-renderer";
-import { cn } from "@/utils";
-import { Button } from "./button";
+import { Highlight } from 'prism-react-renderer';
+import { cn } from '@/utils';
+import { Button } from './button';
 
 interface Output<T> {
   output: T;
@@ -9,7 +9,7 @@ interface Output<T> {
 
 export function Output<T>({ output, onStart }: Output<T>) {
   return (
-    <div className="flex h-screen w-full items-center justify-center px-4 py-8 font-sans">
+    <div className="flex min-h-dvh w-full items-center justify-center px-4 py-8 font-sans">
       <div className="flex w-full max-w-md flex-col gap-4">
         <div className="scrollbar-hide max-h-96 w-full overflow-auto rounded-xl border border-neutral-800 bg-neutral-950 px-4 py-3">
           <Json<T> json={output} />
@@ -35,10 +35,7 @@ function Json<T>({ json }: JsonProps<T>) {
     >
       {({ className, style, tokens, getLineProps, getTokenProps }) => (
         <pre
-          className={cn(
-            className,
-            "flex overflow-x-auto font-mono text-base leading-[170%]",
-          )}
+          className={cn(className, 'flex overflow-x-auto font-mono text-base leading-[170%]')}
           style={style}
         >
           <code>
