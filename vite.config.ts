@@ -45,7 +45,7 @@ export default defineConfig(({ mode }) => {
       webmanifestPlugin(),
       visualizer({
         filename: `stats/${getTimestampedFilename()}`,
-        template: 'list', // 👉 genera un archivo yml en lugar de HTML
+        template: 'list', // 👉 genera un archivo yml en lugar de HTML, raw-data para ver las dependencias entre paquetes en formato json
         brotliSize: true, // incluye tamaños Brotli
         gzipSize: true, // incluye tamaños Gzip
       }),
