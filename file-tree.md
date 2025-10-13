@@ -37,8 +37,7 @@
 │   │   │   └── 📄 text-input.tsx
 │   │   ├── 📁 react-bits/
 │   │   │   ├── 📄 BlurText.tsx
-│   │   │   ├── 📄 ElectricBorder.tsx
-│   │   │   └── 📄 SplitText.tsx
+│   │   │   └── 📄 ElectricBorder.tsx
 │   │   ├── 📄 button.tsx
 │   │   ├── 📄 end.tsx
 │   │   ├── 📄 form-step-container.tsx

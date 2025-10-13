@@ -6,7 +6,6 @@ import Facebook from '@/components/icons/Facebook';
 import Pinterest from '@/components/icons/Pinterest';
 import BlurText from '@/components/react-bits/BlurText';
 import ElectricBorder from '@/components/react-bits/ElectricBorder';
-import SplitText from '@/components/react-bits/SplitText';
 import { Logo } from '@/components/logo';
 
 const iconsClasses = 'transition-all hover:scale-125 duration-500';
@@ -36,8 +35,10 @@ export function End() {
         >
           ¡Ya casi estás dentro! Te hemos enviado un <b>correo</b> a la dirección que registraste en
           el formulario. Solo necesitas abrirlo y confirmar tu participación en el evento.
-          <br />
-          <br />
+        </p>
+        <p
+          className={`pointer-events-none italic select-none ${pClasses} ${viewWelcome ? 'opacity-100' : 'opacity-0'}`}
+        >
           Bienvenido al camino donde{' '}
           <b>la LÓGICA fluye, la INTUICIÓN se agudiza y los RESULTADOS vibran</b>.
         </p>
@@ -96,25 +97,12 @@ export function End() {
         >
           Sígueme en mis redes y envíame un mensaje directo contándome: qué es lo que más te
           emocionaría crear? ¡Prometo leerlos todos ... Nos vemos en vivo!
-          {/* <br />
-          <br />
-          Ya puedes cerrar esta ventana. */}
         </p>
-        {viewWelcome && (
-          <SplitText
-            text="Ya puedes cerrar esta ventana."
-            className="text-slack-purple pointer-events-none text-base font-semibold select-none"
-            delay={100}
-            duration={0.4}
-            ease="power3.out"
-            splitType="chars"
-            from={{ opacity: 0, y: 40 }}
-            to={{ opacity: 1, y: 0 }}
-            threshold={0.1}
-            rootMargin="-100px"
-            textAlign="center"
-          />
-        )}
+        <p
+          className={`pointer-events-none select-none ${pClasses} ${viewWelcome ? 'opacity-100' : 'opacity-0'}`}
+        >
+          Ya puedes cerrar esta ventana.
+        </p>
       </div>
     </div>
   );
