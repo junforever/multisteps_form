@@ -14,7 +14,7 @@ export function NextButton({ children, variant, ...props }: NextButtonProps) {
   const { status } = useMultiStep();
   return (
     <Button type="submit" variant={variant} disabled={status.submitting} {...props}>
-      {status.submitting ? 'Submitting...' : children}
+      {status.submitting ? 'Procesando...' : children}
     </Button>
   );
 }
