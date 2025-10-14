@@ -289,7 +289,7 @@ export const schema: Schema<Values, object, Params> = [
     }) => ({
       name: capitalizeWords(name),
       surname: capitalizeWords(surname),
-      email,
+      email: email.toLowerCase(),
       country,
       leadKnowledge,
       leadGoal,
