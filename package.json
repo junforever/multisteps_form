@@ -10,7 +10,7 @@
     "postdevbuild": "powershell -Command \"Copy-Item -Path dist\\* -Destination ..\\multisteps_form_backend\\public -Recurse -Force\"",
     "prebuild": "if exist dist rmdir /s /q dist",
     "build": "tsc -b && vite build",
-    "postbuild": "powershell -Command \"Copy-Item -Path dist\\* -Destination ..\\multisteps_form_backend\\public -Recurse -Force\"",
+    "postbuild": "powershell -Command \"Remove-Item ..\\multisteps_form_backend\\public\\index.html -Force; Remove-Item ..\\multisteps_form_backend\\public\\assets -Recurse -Force; Copy-Item -Path dist\\* -Destination ..\\multisteps_form_backend\\public -Recurse -Force\"",
     "lint": "eslint .",
     "preview": "vite preview"
   },

@@ -33,8 +33,9 @@ export function End() {
         <p
           className={`pointer-events-none italic select-none ${pClasses} ${viewWelcome ? 'opacity-100' : 'opacity-0'}`}
         >
-          ¡Ya casi estás dentro! Te hemos enviado un <b>correo</b> a la dirección que registraste en
-          el formulario. Solo necesitas abrirlo y confirmar tu participación en el evento.
+          ¡Ya casi estás dentro!{' '}
+          <b>Te hemos enviado un correo a la dirección que registraste en el formulario.</b> Solo
+          necesitas abrirlo y confirmar tu participación en el evento.
         </p>
         <p
           className={`pointer-events-none italic select-none ${pClasses} ${viewWelcome ? 'opacity-100' : 'opacity-0'}`}
