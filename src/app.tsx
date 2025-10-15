@@ -92,7 +92,7 @@ export default function App() {
           redirectOnClose:
             respCode === 'B_CAPTCHA_VALIDATION_FAILED'
               ? ''
-              : 'https://www.youtube.com/@jun4automation?sub_confirmation=1',
+              : 'https://www.youtube.com/@vibecodeandflow?sub_confirmation=1',
         });
         setStatus({ type: 'formity', moving: false, submitting: false });
       }

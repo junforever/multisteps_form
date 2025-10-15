@@ -52,7 +52,7 @@ export function End() {
         >
           <div className="flex gap-8 p-4">
             <a
-              href="https://www.youtube.com/@jun4automation"
+              href="https://www.youtube.com/@vibecodeandflow?sub_confirmation=1"
               target="_blank"
               className={iconsClasses}
               rel="noopener noreferrer"
@@ -60,7 +60,7 @@ export function End() {
               <YouTube size={3} />
             </a>
             <a
-              href="https://www.tiktok.com/@jun4automation"
+              href="https://www.tiktok.com/@vibecodeandflow"
               target="_blank"
               className={iconsClasses}
               rel="noopener noreferrer"
@@ -68,7 +68,7 @@ export function End() {
               <Tiktok size={3} />
             </a>
             <a
-              href="https://www.instagram.com/jun4automation/"
+              href="https://www.instagram.com/vibecodeandflow/"
               target="_blank"
               className={iconsClasses}
               rel="noopener noreferrer"
@@ -76,7 +76,7 @@ export function End() {
               <Instagram size={3} />
             </a>
             <a
-              href="https://www.facebook.com/jun4automation/"
+              href="https://www.facebook.com/vibecodeandflow/"
               target="_blank"
               className={iconsClasses}
               rel="noopener noreferrer"
@@ -84,7 +84,7 @@ export function End() {
               <Facebook size={3} />
             </a>
             <a
-              href="https://www.pinterest.com/jun4automation/"
+              href="https://www.pinterest.com/vibecodeandflow/"
               target="_blank"
               className={iconsClasses}
               rel="noopener noreferrer"
