@@ -165,7 +165,7 @@ export const schema: Schema<Values, object, Params> = [
         leadKnowledge: ['', []],
         leadGoal: ['', []],
         consent: [false, []],
-        turnstileToken: ['', []],
+        turnstileToken: ['default_token', []],
       }),
       render: ({ values, params, onNext, onBack }) => {
         return (

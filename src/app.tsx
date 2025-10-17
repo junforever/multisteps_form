@@ -34,71 +34,68 @@ export default function App() {
     }
   }, [turnstile.isLoaded, turnstile.token, turnstile.error]);
 
-  const onReturn = useCallback<OnReturn<Values>>(
-    async output => {
-      const defaultErrorText = 'Error enviando el formulario, por favor intente más tarde';
-      let respCode = '';
-      try {
-        setStatus({ type: 'formity', moving: false, submitting: true });
+  const onReturn = useCallback<OnReturn<Values>>(async output => {
+    const defaultErrorText = 'Error enviando el formulario, por favor intente más tarde';
+    let respCode = '';
+    try {
+      setStatus({ type: 'formity', moving: false, submitting: true });
 
-        if (!turnstile.token) {
-          turnstile.execute();
-          setModalProps({
-            title: 'Procesando Solicitud',
-            message:
-              'La verificación de bots se está ejecutando, por favor espere un momento y vuelva a intentar enviar el fomulario',
-            closeButtonLabel: 'Ok, lo entiendo!',
-            modalOpen: true,
-            redirectOnClose: '',
-          });
-          setStatus({ type: 'formity', moving: false, submitting: false });
-          return;
-        }
+      // if (!turnstile.token) {
+      //   turnstile.execute();
+      //   setModalProps({
+      //     title: 'Procesando Solicitud',
+      //     message:
+      //       'La verificación de bots se está ejecutando, por favor espere un momento y vuelva a intentar enviar el fomulario',
+      //     closeButtonLabel: 'Ok, lo entiendo!',
+      //     modalOpen: true,
+      //     redirectOnClose: '',
+      //   });
+      //   setStatus({ type: 'formity', moving: false, submitting: false });
+      //   return;
+      // }
 
-        const { turnstileToken, ...formData } = output;
+      const { turnstileToken, ...formData } = output;
 
-        const resp = await fetch(import.meta.env.VITE_SUBMIT_API_URL, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            turnstileToken,
-            formId: '14bdd066-c866-4fe3-aa14-31159bfc96cc',
-            formData,
-          }),
-        });
+      const resp = await fetch(import.meta.env.VITE_SUBMIT_API_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          turnstileToken: `0x4AAAAAAB25Tu8xg8LX959S${turnstileToken}`,
+          formId: '14bdd066-c866-4fe3-aa14-31159bfc96cc',
+          formData,
+        }),
+      });
 
-        const respData = await resp.json();
+      const respData = await resp.json();
 
-        if (!resp.ok || !respData.success) {
-          respCode = respData?.responseCode || '';
-          throw new Error(respData.message || defaultErrorText);
-        }
-
-        setStatus({ type: 'end' });
-      } catch (error) {
-        const isError = error instanceof Error;
-
-        setModalProps({
-          title: 'Error en el Registro',
-          message: isError
-            ? error.message === 'Failed to fetch'
-              ? defaultErrorText
-              : error.message
-            : 'Error en el servidor, por favor intente más tarde',
-          closeButtonLabel: isError ? 'Ok, lo entiendo!' : 'Ok, lo intentaré más tarde!',
-          modalOpen: true,
-          redirectOnClose:
-            respCode === 'B_CAPTCHA_VALIDATION_FAILED'
-              ? ''
-              : 'https://www.youtube.com/@vibecodeandflow?sub_confirmation=1',
-        });
-        setStatus({ type: 'formity', moving: false, submitting: false });
+      if (!resp.ok || !respData.success) {
+        respCode = respData?.responseCode || '';
+        throw new Error(respData.message || defaultErrorText);
       }
-    },
-    [turnstile]
-  );
+
+      setStatus({ type: 'end' });
+    } catch (error) {
+      const isError = error instanceof Error;
+
+      setModalProps({
+        title: 'Error en el Registro',
+        message: isError
+          ? error.message === 'Failed to fetch'
+            ? defaultErrorText
+            : error.message
+          : 'Error en el servidor, por favor intente más tarde',
+        closeButtonLabel: isError ? 'Ok, lo entiendo!' : 'Ok, lo intentaré más tarde!',
+        modalOpen: true,
+        redirectOnClose:
+          respCode === 'B_CAPTCHA_VALIDATION_FAILED'
+            ? ''
+            : 'https://www.youtube.com/@vibecodeandflow?sub_confirmation=1',
+      });
+      setStatus({ type: 'formity', moving: false, submitting: false });
+    }
+  }, []);
 
   if (status.type === 'end') {
     return <End />;
