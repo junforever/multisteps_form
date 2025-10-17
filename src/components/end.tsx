@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import YouTube from '@/components/icons/Youtube';
 import Instagram from '@/components/icons/Instagram';
 import Tiktok from '@/components/icons/Tiktok';
@@ -17,6 +17,14 @@ export function End() {
   const handleAnimationComplete = () => {
     setViewWelcome(true);
   };
+
+  useEffect(() => {
+    if (window.ttq) {
+      window.ttq.track('CompleteRegistration', {
+        content_name: 'Registro de Usuario',
+      });
+    }
+  }, []);
 
   return (
     <div className="flex min-h-dvh w-full items-center justify-center bg-white px-4 py-8 font-sans">
